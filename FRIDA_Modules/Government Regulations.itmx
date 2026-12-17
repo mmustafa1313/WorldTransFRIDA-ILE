@@ -52,7 +52,7 @@
 			<isee:ignored_word>nitrous</isee:ignored_word>
 			<isee:ignored_word>incentivized</isee:ignored_word>
 		</isee:ignored_words>
-		<interface_template>r../Template</interface_template>
+		<interface_template>D:/FRIDA/WorldTransFRIDA-ILE/Template</interface_template>
 	</isee:prefs>
 	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
 	<isee:time_formats default_format="Builtin">
@@ -588,6 +588,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>.218</eqn>
+				<format precision="0.01"/>
 				<range min="0.05" max="0.5"/>
 				<units>dmnl</units>
 			</aux>
@@ -603,6 +604,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>0.327</eqn>
+				<format precision="0.01"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
@@ -649,7 +651,7 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="0.001"/>
+				<format precision="0.01"/>
 				<range min="0" max="0.02"/>
 				<units>1/year</units>
 			</aux>
@@ -869,7 +871,7 @@ ELSE GF_tax_rate_on_newly_installed_wind_energy_capacity</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>Year</units>
 			</aux>
@@ -2151,7 +2153,7 @@ forestation_time_to_implement_second_level)</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2277,7 +2279,7 @@ irrigation_fraction_start_year_first_level, irrigation_fraction_time_to_implemen
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2320,7 +2322,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2382,25 +2384,25 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<units>years</units>
 			</isee:placeholder>
 			<isee:placeholder name="First Level Placeholder">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_first_level + Government_Regulations.tax_on_CO2e_emissions_first_level + Government_Regulations.forestation_first_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_first_level + Government_Regulations.tax_on_CO2e_emissions_first_level + Government_Regulations.forestation_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_first_level + Government_Regulations.insurance_coverage_first_level</eqn>
 			</isee:placeholder>
 			<isee:placeholder name="Start Year First Level\nPlaceholder" isee:derived_units="true">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_start_year_first_level + Government_Regulations.tax_on_CO2e_emissions_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_start_year_first_level + Government_Regulations.forestation_start_year_first_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_start_year_first_level + Government_Regulations.tax_on_CO2e_emissions_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_start_year_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_start_year_first_level + Government_Regulations.forestation_start_year_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level + Government_Regulations.insurance_coverage_start_year_first_level</eqn>
 				<units>years</units>
 			</isee:placeholder>
 			<isee:placeholder name="Time to implement first level placeholder">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_first_level + Government_Regulations.forestation_time_to_implement_first_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_first_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_first_level + Government_Regulations.forestation_time_to_implement_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_first_level + Government_Regulations.insurance_coverage_time_to_implement_first_level</eqn>
 			</isee:placeholder>
 			<isee:placeholder name="Second Level Placeholder" isee:derived_units="true">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_second_level + Government_Regulations.tax_on_CO2e_emissions_second_level + Government_Regulations.forestation_second_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_second_level + Government_Regulations.tax_on_CO2e_emissions_second_level + Government_Regulations.forestation_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_second_level + Government_Regulations.insurance_coverage_second_level</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
 			<isee:placeholder name="Start Year Second Level\nPlaceholder" isee:derived_units="true">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_start_second_level + Government_Regulations.forestation_time_to_start_second_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_start_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_start_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_start_second_level + Government_Regulations.forestation_time_to_start_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_start_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_start_second_level + Government_Regulations.insurance_coverage_time_to_start_second_level</eqn>
 				<units>years</units>
 			</isee:placeholder>
 			<isee:placeholder name="Time to implement second\nlevel placeholder">
-				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level + Government_Regulations.forestation_time_to_implement_second_level</eqn>
+				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_time_to_implement_second_level + Government_Regulations.tax_on_CO2e_emissions_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_time_to_implement_second_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_time_to_implement_second_level + Government_Regulations.forestation_time_to_implement_second_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_second_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_second_level + Government_Regulations.insurance_coverage_time_to_implement_second_level</eqn>
 			</isee:placeholder>
 			<aux name="GF share of ccs storage costs\ncovered by the government" ai_state="F">
 				<eqn>TIME</eqn>
@@ -2415,11 +2417,11 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<eqn>SIXPARM(share_of_ccs_capture_costs_covered_by_the_government_first_level, share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level, share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_first_level, share_of_ccs_capture_costs_covered_by_the_government_second_level, share_of_ccs_capture_costs_covered_by_the_government_time_to_start_second_level, share_of_ccs_capture_costs_covered_by_the_government_time_to_implement_second_level)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of ccs capture costs covered by the government start year first level" ai_state="F">
+			<aux name="share of ccs capture costs covered\nby the government\nstart year first level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2435,11 +2437,11 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" prefix="$ "/>
-				<range min="0" max="300"/>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of ccs capture costs covered by the government time to start second level" ai_state="F">
+			<aux name="share of ccs capture costs covered\nby the government time\nto start second level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -2447,7 +2449,7 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="share of ccs capture costs covered by the government time to implement second level" ai_state="F">
+			<aux name="share of ccs capture costs covered\nby the government time to\nimplement second level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2459,8 +2461,8 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" prefix="$ "/>
-				<range min="0" max="300"/>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
 			<aux name="GF share of ccs capture costs\ncovered by the government" ai_state="F">
@@ -2482,11 +2484,11 @@ ELSE GF_share_of_ccs_capture_costs_covered_by_the_government</eqn>
 				<eqn>SIXPARM(share_of_ccs_storage_costs_covered_by_the_government_first_level, share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level, share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_first_level, share_of_ccs_storage_costs_covered_by_the_government_second_level, share_of_ccs_storage_costs_covered_by_the_government_time_to_start_second_level, share_of_ccs_storage_costs_covered_by_the_government_time_to_implement_second_level)</eqn>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of ccs storage costs covered by the government start year first level" ai_state="F">
+			<aux name="share of ccs storage costs covered\nby the government\nstart year first level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>2025</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2502,11 +2504,11 @@ ELSE GF_share_of_ccs_capture_costs_covered_by_the_government</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" prefix="$ "/>
-				<range min="0" max="300"/>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
-			<aux name="share of ccs storage costs covered by the government time to start second level" ai_state="F">
+			<aux name="share of ccs storage costs covered\nby the government time\nto start second level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>125</eqn>
@@ -2514,7 +2516,7 @@ ELSE GF_share_of_ccs_capture_costs_covered_by_the_government</eqn>
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="share of ccs storage costs covered by the government time to implement second level" ai_state="F">
+			<aux name="share of ccs storage costs covered\nby the government time to\nimplement second level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
@@ -2526,8 +2528,8 @@ ELSE GF_share_of_ccs_capture_costs_covered_by_the_government</eqn>
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" prefix="$ "/>
-				<range min="0" max="300"/>
+				<format precision="0.01"/>
+				<range min="0" max="1"/>
 				<units>dmnl</units>
 			</aux>
 			<aux name="base fraction of loans insured" ai_state="F" access="output" isee:autocreated="true">
@@ -2545,7 +2547,7 @@ insurance_coverage_start_year + insurance_coverage_time_to_implement)
 				<doc>${Policy}
 </doc>
 				<eqn>2030</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2025" max="2100"/>
 				<units>year</units>
 			</aux>
@@ -2554,15 +2556,15 @@ insurance_coverage_start_year + insurance_coverage_time_to_implement)
 </doc>
 				<eqn>1</eqn>
 				<format precision="1" suffix=" years"/>
-				<range min="5" max="50"/>
+				<range min="1" max="50"/>
 				<units>Year</units>
 			</aux>
 			<aux name="insurance coverage first level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>70</eqn>
-				<format precision="1" prefix="$ "/>
-				<range min="0" max="300"/>
+				<format precision="1"/>
+				<range min="0" max="100"/>
 				<units>dmnl</units>
 			</aux>
 			<aux name="insurance coverage time\nto start second level" ai_state="F">
@@ -2573,20 +2575,20 @@ insurance_coverage_start_year + insurance_coverage_time_to_implement)
 				<range min="5" max="125"/>
 				<units>year</units>
 			</aux>
-			<aux name="insurance coverage time to implement second level" ai_state="F">
+			<aux name="insurance coverage time\nto implement second level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>10</eqn>
 				<format precision="1" suffix=" years"/>
-				<range min="5" max="50"/>
+				<range min="1" max="50"/>
 				<units>Year</units>
 			</aux>
 			<aux name="insurance coverage second level" ai_state="F">
 				<doc>${Policy}
 </doc>
 				<eqn>0</eqn>
-				<format precision="1" prefix="$ "/>
-				<range min="0" max="300"/>
+				<format precision="1"/>
+				<range min="0" max="100"/>
 				<units>dmnl</units>
 			</aux>
 		</variables>
@@ -2609,7 +2611,7 @@ insurance_coverage_start_year + insurance_coverage_time_to_implement)
 				<isee:chat_bot_widget background="white" font_size="10pt"/>
 				<gauge num_minor_ticks="11"/>
 			</style>
-			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="6" isee:page_rows="9" isee:scroll_x="3267.5" isee:scroll_y="2500" zoom="80" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="6" isee:page_rows="9" isee:scroll_y="73.3333" zoom="60" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 				<style>
 					<graph>
 						<isee:series_styles>
@@ -2917,10 +2919,10 @@ N2O 1:273</text_box>
 				<aux x="3824.2" y="2202.02" name="Max Share of GDP expended for\nCoal Energy Conversion Capital"/>
 				<aux x="3824.2" y="2268.69" name="Max Share of GDP expended for\nOil Energy Conversion Capital"/>
 				<aux x="3824.2" y="2334.25" name="Max Share of GDP expended for\nGas Energy Conversion Capital"/>
-				<aux x="4051.36" y="2193.02" width="18" height="18" name="Max Share of GDP expended for\nSolar Energy Subsidies"/>
-				<aux x="4051.36" y="2259.69" width="18" height="18" name="Max Share of GDP expended for\nWind Energy Subsidies"/>
-				<aux x="4051.36" y="2325.25" width="18" height="18" name="Max Share of GDP expended for\nHydro Energy Subsidies"/>
-				<aux x="4051.36" y="2390.13" width="18" height="18" name="Max Share of GDP expended for\nBio Energy Subsidies"/>
+				<aux x="4060.36" y="2202.02" name="Max Share of GDP expended for\nSolar Energy Subsidies"/>
+				<aux x="4060.36" y="2268.69" name="Max Share of GDP expended for\nWind Energy Subsidies"/>
+				<aux x="4060.36" y="2334.25" name="Max Share of GDP expended for\nHydro Energy Subsidies"/>
+				<aux x="4060.36" y="2399.13" name="Max Share of GDP expended for\nBio Energy Subsidies"/>
 				<aux x="4262.47" y="2202.02" name="Max Share of GDP expended for\nNuclear Energy Subsidies"/>
 				<aux x="4343.17" y="1099.6" name="minimum share of biofuel process\nemissions stored"/>
 				<aux x="4342.33" y="830.879" name="SWITCH Use Endogenous\nStorage Choice"/>
@@ -3641,20 +3643,20 @@ N2O 1:273</text_box>
 				<aux background="#AAFF00" x="945.25" y="2007.64" name="switch government\ndebt to GDP ratio"/>
 				<isee:placeholder x="790.417" y="1723.86" name="three parm -\nImplementation time"/>
 				<isee:placeholder x="790.417" y="1840.14" name="three parm -\nStart Year"/>
-				<isee:placeholder x="2189.67" y="2554.17" name="First Level Placeholder"/>
-				<isee:placeholder label_side="bottom" x="2450.63" y="2554.17" name="Start Year First Level\nPlaceholder"/>
-				<isee:placeholder x="2326.63" y="2554.17" name="Time to implement first level placeholder"/>
-				<isee:placeholder x="2601.67" y="2554.17" name="Second Level Placeholder"/>
-				<isee:placeholder label_side="bottom" x="2915.34" y="2554.17" name="Start Year Second Level\nPlaceholder"/>
-				<isee:placeholder x="2761.17" y="2554.17" name="Time to implement second\nlevel placeholder"/>
+				<isee:placeholder label_side="bottom" x="2785.92" y="2566.67" name="First Level Placeholder"/>
+				<isee:placeholder label_side="bottom" x="3046.88" y="2566.67" name="Start Year First Level\nPlaceholder"/>
+				<isee:placeholder x="2922.88" y="2566.67" name="Time to implement first level placeholder"/>
+				<isee:placeholder x="3195.92" y="2566.67" name="Second Level Placeholder"/>
+				<isee:placeholder label_side="bottom" x="3511.59" y="2566.67" name="Start Year Second Level\nPlaceholder"/>
+				<isee:placeholder x="3357.42" y="2566.67" name="Time to implement second\nlevel placeholder"/>
 				<aux x="3721.06" y="1585.42" name="GF share of ccs storage costs\ncovered by the government"/>
-				<aux x="4095.66" y="2742.09" name="ILE share of ccs capture costs covered by the government"/>
-				<aux label_side="left" x="3949.72" y="2684.09" name="share of ccs capture costs covered by the government start year first level"/>
-				<aux label_side="left" x="3949.72" y="2742.09" name="share of ccs capture costs covered\nby the government time\nto implement first level"/>
-				<aux label_side="left" x="3949.72" y="2809.75" name="share of ccs capture costs covered\nby the government first level"/>
-				<aux label_side="right" x="4216.54" y="2684.09" name="share of ccs capture costs covered by the government time to start second level"/>
-				<aux label_side="right" x="4216.54" y="2742.09" name="share of ccs capture costs covered by the government time to implement second level"/>
-				<aux label_side="right" x="4216.54" y="2809.75" name="share of ccs capture costs covered\nby the government second level"/>
+				<aux x="3713.66" y="2809.09" name="ILE share of ccs capture costs covered by the government"/>
+				<aux label_side="left" x="3567.72" y="2751.09" name="share of ccs capture costs covered\nby the government\nstart year first level"/>
+				<aux label_side="left" x="3567.72" y="2809.09" name="share of ccs capture costs covered\nby the government time\nto implement first level"/>
+				<aux label_side="left" x="3567.72" y="2876.75" name="share of ccs capture costs covered\nby the government first level"/>
+				<aux label_side="right" x="3834.54" y="2751.09" name="share of ccs capture costs covered\nby the government time\nto start second level"/>
+				<aux label_side="right" x="3834.54" y="2809.09" name="share of ccs capture costs covered\nby the government time to\nimplement second level"/>
+				<aux label_side="right" x="3834.54" y="2876.75" name="share of ccs capture costs covered\nby the government second level"/>
 				<connector uid="241" angle="338.326">
 					<from>share_of_ccs_capture_costs_covered_by_the_government_start_year_first_level</from>
 					<to>ILE_share_of_ccs_capture_costs_covered_by_the_government</to>
@@ -3697,13 +3699,13 @@ N2O 1:273</text_box>
 					</from>
 					<to>share_of_ccs_capture_costs_covered_by_the_government</to>
 				</connector>
-				<aux x="4090.66" y="2985.09" name="ILE share of ccs storage costs covered by the government"/>
-				<aux label_side="left" x="3944.72" y="2927.09" name="share of ccs storage costs covered by the government start year first level"/>
-				<aux label_side="left" x="3944.72" y="2985.09" name="share of ccs storage costs covered\nby the government time\nto implement first level"/>
-				<aux label_side="left" x="3944.72" y="3052.75" name="share of ccs storage costs covered\nby the government first level"/>
-				<aux label_side="right" x="4211.54" y="2927.09" name="share of ccs storage costs covered by the government time to start second level"/>
-				<aux label_side="right" x="4211.54" y="2985.09" name="share of ccs storage costs covered by the government time to implement second level"/>
-				<aux label_side="right" x="4211.54" y="3052.75" name="share of ccs storage costs covered\nby the government second level"/>
+				<aux x="3708.66" y="3052.09" name="ILE share of ccs storage costs covered by the government"/>
+				<aux label_side="left" x="3562.72" y="2994.09" name="share of ccs storage costs covered\nby the government\nstart year first level"/>
+				<aux label_side="left" x="3562.72" y="3052.09" name="share of ccs storage costs covered\nby the government time\nto implement first level"/>
+				<aux label_side="left" x="3562.72" y="3119.75" name="share of ccs storage costs covered\nby the government first level"/>
+				<aux label_side="right" x="3829.54" y="2994.09" name="share of ccs storage costs covered\nby the government time\nto start second level"/>
+				<aux label_side="right" x="3829.54" y="3052.09" name="share of ccs storage costs covered\nby the government time to\nimplement second level"/>
+				<aux label_side="right" x="3829.54" y="3119.75" name="share of ccs storage costs covered\nby the government second level"/>
 				<connector uid="252" angle="338.326">
 					<from>share_of_ccs_storage_costs_covered_by_the_government_start_year_first_level</from>
 					<to>ILE_share_of_ccs_storage_costs_covered_by_the_government</to>
@@ -3757,13 +3759,13 @@ N2O 1:273</text_box>
 					<from>insurance_coverage_start_year</from>
 					<to>base_fraction_of_loans_insured</to>
 				</connector>
-				<aux x="4082.66" y="3242.09" name="ILE fraction of loans insured"/>
-				<aux label_side="left" x="3936.72" y="3184.09" name="insurance coverage\nstart year first level"/>
-				<aux label_side="left" x="3936.72" y="3242.09" name="insurance coverage time\nto implement first level"/>
-				<aux label_side="left" x="3936.72" y="3309.75" name="insurance coverage first level"/>
-				<aux label_side="right" x="4203.54" y="3184.09" name="insurance coverage time\nto start second level"/>
-				<aux label_side="right" x="4203.54" y="3242.09" name="insurance coverage time to implement second level"/>
-				<aux label_side="right" x="4203.54" y="3309.75" name="insurance coverage second level"/>
+				<aux x="3700.66" y="3309.09" name="ILE fraction of loans insured"/>
+				<aux label_side="left" x="3554.72" y="3251.09" name="insurance coverage\nstart year first level"/>
+				<aux label_side="left" x="3554.72" y="3309.09" name="insurance coverage time\nto implement first level"/>
+				<aux label_side="left" x="3554.72" y="3376.75" name="insurance coverage first level"/>
+				<aux label_side="right" x="3821.54" y="3251.09" name="insurance coverage time\nto start second level"/>
+				<aux label_side="right" x="3821.54" y="3309.09" name="insurance coverage time\nto implement second level"/>
+				<aux label_side="right" x="3821.54" y="3376.75" name="insurance coverage second level"/>
 				<connector uid="266" angle="338.326">
 					<from>insurance_coverage_start_year_first_level</from>
 					<to>ILE_fraction_of_loans_insured</to>
@@ -4021,7 +4023,7 @@ RAMP((second_level -first_level)/time_to_implement_second_level, start_year_firs
 				<units>widget</units>
 			</aux>
 		</variables>
-		<view isee:show_pages="false" background="white" page_width="1090" page_height="761" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+		<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
 			<style>
 				<graph>
 					<isee:series_styles>
