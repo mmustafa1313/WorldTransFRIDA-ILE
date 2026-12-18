@@ -12,7 +12,7 @@
 		<product version="4.5" isee:build_number="4109" isee:saved_by_v1="true" lang="en">Stella Architect</product>
 	</header>
 	<ai_information>
-		<status verified="false" mixed="false" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" agent_log_truncated="false" base_log_truncated="false" log_pasted="false" timestamp="1797599010" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="1p6CmEkB32fQnfW9kCOi2BCvMNuEmr4nIieSTIKKY8nyt5YuHO9wy6CTIKnrf7EwbCvJ9bL6tcgop0IMwYUeAw=="/>
+		<status verified="false" mixed="false" trusted="false" tampered="false" uses="true" analyzed="false" log_truncated="false" agent_log_truncated="false" base_log_truncated="false" log_pasted="false" timestamp="1797600306" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="10" signature="2ym4FXqxXZeBN6YAMt4BBtDgWvYIdy2AVrWcF7sSL19WeMzqZQXByz3vrKYWzkQ/JAfBMb/yFV4sSiNuH/viAw=="/>
 		<agent_log signature="/Zp4g1Nn1uAMDvTa9GU7rQcAv/kc2/UrUkMB5T3nzWMpWLcJ1WqkxVn2TiSGjx80pwCdjq+hiNu4OAPMR4mCBQ=="/>
 	</ai_information>
 	<sim_specs isee:sim_duration="Interface.simulation_delay" isee:run_prefix="Run" isee:restore_on_start="false" isee:save_interval="1" method="RK4" time_units="Year" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="false" isee:loop_scores="false" isee:loop_exhaustive_allowed="1000">
@@ -2909,6 +2909,8 @@
 				<connect2 to="Interface.switch_food_demand_policy" from="Behavioral_Choices.switch_food_demand_policy"/>
 				<connect to="Interface.switch_food_demand_policy_1" from="Behavioral_Choices.switch_food_demand_policy"/>
 				<connect2 to="Interface.switch_food_demand_policy_1" from="Behavioral_Choices.switch_food_demand_policy"/>
+				<connect to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
+				<connect2 to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
 			</module>
 			<module name="Government\nRegulations" isee:label="" ai_state="B" url="r../FRIDA_Modules/Government Regulations.itmx">
 				<connect to="Government.inflation_goal_policy" from="Government_Regulations.actual_inflation_goal"/>
@@ -3203,6 +3205,8 @@
 				<connect2 to="Circular_Flow.time_to_implement_wealth_tax_policy" from="Government_Regulations.time_to_implement_wealth_tax_policy"/>
 				<connect to="Interface.unemployment_goal_policy" from="Government_Regulations.unemployment_goal_policy"/>
 				<connect2 to="Interface.unemployment_goal_policy" from="Government_Regulations.unemployment_goal_policy"/>
+				<connect to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
+				<connect2 to="Behavioral_Choices.use_ILE_mode" from="Government_Regulations.use_ILE_mode"/>
 				<connect to="Circular_Flow.wage_tax_policy" from="Government_Regulations.wage_tax_policy"/>
 				<connect2 to="Circular_Flow.wage_tax_policy" from="Government_Regulations.wage_tax_policy"/>
 				<connect to="Circular_Flow.start_year" from="Government_Regulations.wage_tax_policy_start_year"/>
@@ -4328,6 +4332,10 @@ Consumption Risk}</eqn>
 				</connector>
 				<module label_side="center" x="724" y="72.75" name="Behavioral\nChoices"/>
 				<module label_side="center" x="781" y="170.5" name="Government\nRegulations"/>
+				<connector uid="177" color="#666666" font_color="#666666" isee:thickness="2" angle="119.6">
+					<from>Government_Regulations</from>
+					<to>Behavioral_Choices</to>
+				</connector>
 				<connector uid="119" color="#666666" font_color="#666666" isee:thickness="2" angle="163.266" isee:autocreated="true">
 					<from>Government_Regulations</from>
 					<to>Land_Use_and_Agriculture</to>
@@ -6756,7 +6764,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					</actions>
 				</button>
 			</view>
-			<view isee:template_view="template:18" isee:name="1.2.1 Dashboard GDP Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="180" type="interface">
+			<view isee:template_view="template:18" isee:name="1.2.1 Dashboard GDP Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="140" type="interface">
 				<style/>
 				<stacked_container x="20" y="100" width="955" height="450" isee:locked="true" z_index="33">
 					<graph background="#174887" axis_color="white" grid_color="#90A4AE" isee:graph_area_color="white" isee:transparent="true" isee:hide_border="true" axis_title_font_size="10pt" axis_label_font_size="10pt" width="955" height="450" isee:locked="true" comparative="true" type="confidence" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="14" num_y_grid_lines="0" num_x_labels="14" num_y_labels="5" title="GDP Per Person (Constant Thousands 2021$)" isee:fill_intensity="0.3" to="2150" from="2020" isee:allow_zero_axis="true" left_axis_title="$000 / Person / Year" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
@@ -6864,7 +6872,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					</actions>
 				</button>
 			</view>
-			<view isee:template_view="template:18" isee:name="1.3.1 Dashboard Inequality Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="180" type="interface">
+			<view isee:template_view="template:18" isee:name="1.3.1 Dashboard Inequality Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="140" type="interface">
 				<style/>
 				<stacked_container x="20" y="100" width="955" height="450" isee:locked="true" z_index="33">
 					<graph background="#174887" axis_color="white" grid_color="#90A4AE" isee:graph_area_color="white" isee:transparent="true" isee:hide_border="true" axis_title_font_size="10pt" axis_label_font_size="10pt" width="955" height="450" isee:locked="true" comparative="true" type="confidence" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="14" num_y_grid_lines="0" num_x_labels="14" num_y_labels="5" title="Labour Share of GDP (fraction)" isee:fill_intensity="0.3" to="2150" from="2020" isee:allow_zero_axis="true" left_axis_title="Percent of GDP" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
@@ -6969,7 +6977,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					</actions>
 				</button>
 			</view>
-			<view isee:template_view="template:18" isee:name="1.3.4 Dashboard Life Expectancy Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="180" type="interface">
+			<view isee:template_view="template:18" isee:name="1.3.4 Dashboard Life Expectancy Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="140" type="interface">
 				<style/>
 				<stacked_container x="20" y="100" width="955" height="450" isee:locked="true" z_index="33">
 					<graph background="#174887" axis_color="white" grid_color="#90A4AE" isee:graph_area_color="white" isee:transparent="true" isee:hide_border="true" axis_title_font_size="10pt" axis_label_font_size="10pt" width="955" height="450" isee:locked="true" comparative="true" type="confidence" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="14" num_y_grid_lines="0" num_x_labels="14" num_y_labels="6" title="Life Expectancy" isee:fill_intensity="0.3" to="2150" from="2020" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
@@ -7056,7 +7064,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					</actions>
 				</button>
 			</view>
-			<view isee:template_view="template:21" isee:name="1.4.1 OM - Behavioral Change Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="180" type="interface">
+			<view isee:template_view="template:21" isee:name="1.4.1 OM - Behavioral Change Confidence" background="#082A5C" page_width="1066" page_height="600" zoom="120" type="interface">
 				<style/>
 				<stacked_container x="215" y="145" width="760" height="400" isee:locked="true" z_index="29">
 					<graph grid_color="#90A4AE" isee:transparent="true" isee:hide_border="true" axis_title_font_size="10pt" axis_label_font_size="10pt" width="760" height="400" isee:locked="true" comparative="true" type="confidence" show_grid="true" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="14" num_y_grid_lines="0" num_x_labels="14" num_y_labels="3" isee:fill_intensity="0.3" from="2020" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
@@ -7954,7 +7962,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				</button>
 				<isee:data_manager_widget background="white" font_size="12pt" x="19.5" y="80" width="1025" height="465" allow_reordering="true"/>
 			</view>
-			<view isee:template_view="template:27" isee:name="Dashboard Input - Non Fossil Energy" background="#082A5C" page_width="1066" page_height="600" zoom="105" type="interface">
+			<view isee:template_view="template:27" isee:name="Dashboard Input - Non Fossil Energy" background="#082A5C" page_width="1066" page_height="600" zoom="140" type="interface">
 				<style/>
 				<slider z_index="133" color="#0075FF" font_size="11pt" num_ticks="2" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="false" input_width="211" x="60" y="155" width="260" height="40" isee:locked="true" title="Tax ($/TonCO2e)" isee:navigate_to="false" show_name="true">
 					<entity name="Government_Regulations.tax_on_CO2e_emissions_first_level"/>
@@ -9381,17 +9389,17 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<isee:visible_list>
 						<item uid="CLD_Policy_1.15"/>
 						<item uid="CLD_Policy_1.45"/>
+						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.36"/>
 						<entity name="Investment"/>
-						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.46"/>
 						<item uid="CLD_Policy_1.14"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_1.15"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_1.14"/>
 						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.14"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="27" background="#FAF4F0" font_size="16pt" padding="20" border_color="#999999" border_width="0.1" appearance="transparent" x="150" y="120" width="325" height="280.556">When investment increases, companies build new facilities, adopt new technologies, and expand production. These improvements create economic growth. A stronger economy encourages even more investment. This creates a reinforcing cycle that strengthens economic growth.</text_box>
@@ -9402,24 +9410,24 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
 						<item uid="CLD_Policy_1.38"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.36"/>
 						<item uid="CLD_Policy_1.45"/>
+						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.36"/>
+						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.46"/>
 						<item uid="CLD_Policy_1.14"/>
 						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.15"/>
-						<entity name="Economic_Output"/>
 						<entity name="Employment"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.15"/>
 						<entity name="Economic_Output"/>
-						<entity name="Employment"/>
 						<entity name="Investment"/>
+						<entity name="Employment"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="27" background="#FAF4F0" font_size="16pt" padding="20" border_color="#999999" border_width="0.1" appearance="transparent" x="150" y="120" width="325" height="263.384">A growing economy increases business confidence and profitability. Higher economic growth encourages firms to invest more. Increased investment expands production capacity and creates new jobs, raising employment. As more people earn stable incomes, household spending rises, boosting overall demand in the economy. Stronger demand further stimulates economic growth, reinforcing the cycle.</text_box>
@@ -9433,22 +9441,22 @@ li.checked::marker { content: &quot;\2612&quot;; }
 						<item uid="CLD_Policy_1.38"/>
 						<item uid="CLD_Policy_1.45"/>
 						<item uid="CLD_Policy_1.36"/>
-						<entity name="Investment"/>
+						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.15"/>
 						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.10"/>
-						<item uid="CLD_Policy_1.15"/>
-						<item uid="CLD_Policy_1.7"/>
+						<entity name="Investment"/>
 						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.7"/>
 						<item uid="CLD_Policy_1.14"/>
 						<entity name="Employment"/>
-						<entity name="Economic_Output"/>
 					</isee:visible_list>
 					<isee:highlight_list>
+						<entity name="Government_Revenue"/>
 						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.11"/>
-						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.7"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -9461,31 +9469,31 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
 						<item uid="CLD_Policy_1.35"/>
-						<item uid="CLD_Policy_1.15"/>
 						<item uid="CLD_Policy_1.10"/>
 						<item uid="CLD_Policy_1.45"/>
 						<item uid="CLD_Policy_1.36"/>
 						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.38"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.11"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.7"/>
-						<entity name="Government_Revenue"/>
-						<entity name="Employment"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.38"/>
+						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.32"/>
+						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.7"/>
 						<item uid="CLD_Policy_1.14"/>
+						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.40"/>
+						<entity name="Investment"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_1.7"/>
 						<entity name="Government_Revenue"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.9"/>
 						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.15"/>
 						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.9"/>
+						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.15"/>
 						<entity name="Employment"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -9495,34 +9503,34 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="30" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.34"/>
 						<item uid="CLD_Policy_1.38"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.18"/>
-						<entity name="Government_Revenue"/>
-						<item uid="CLD_Policy_1.35"/>
-						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.16"/>
 						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.11"/>
-						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.46"/>
-						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.15"/>
-						<item uid="CLD_Policy_1.10"/>
+						<entity name="Government_Revenue"/>
+						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.41"/>
 						<entity name="Employment"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.9"/>
 						<entity name="Economic_Output"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.18"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.36"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.35"/>
+						<entity name="Inflation"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.10"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_1.18"/>
 						<entity name="Inflation"/>
 						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.18"/>
 						<entity name="Economic_Output"/>
 						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<item uid="CLD_Policy_1.16"/>
@@ -9535,39 +9543,39 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="30" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.7"/>
 						<item uid="CLD_Policy_1.38"/>
-						<item uid="CLD_Policy_1.34"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.35"/>
 						<item uid="CLD_Policy_1.45"/>
+						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.35"/>
 						<entity name="Inflation"/>
 						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.14"/>
+						<entity name="Economic_Output"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.18"/>
 						<item uid="CLD_Policy_1.37"/>
 						<item uid="CLD_Policy_1.11"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.14"/>
+						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.46"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.10"/>
-						<item uid="CLD_Policy_1.15"/>
-						<entity name="Government_Revenue"/>
-						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.40"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.41"/>
 						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.15"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Inflation"/>
 						<item uid="CLD_Policy_1.17"/>
-						<entity name="Economic_Output"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.15"/>
+						<entity name="Economic_Output"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<item uid="CLD_Policy_1.18"/>
 						<item uid="CLD_Policy_1.16"/>
 					</isee:highlight_list>
@@ -9579,35 +9587,35 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="30" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.17"/>
 						<item uid="CLD_Policy_1.9"/>
 						<item uid="CLD_Policy_1.45"/>
+						<entity name="Surface_Temperature_Anomaly"/>
+						<entity name="Government_Revenue"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.17"/>
 						<item uid="CLD_Policy_1.7"/>
 						<item uid="CLD_Policy_1.38"/>
-						<item uid="CLD_Policy_1.34"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.18"/>
 						<item uid="CLD_Policy_1.35"/>
-						<item uid="CLD_Policy_1.39"/>
 						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.16"/>
 						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.2"/>
-						<item uid="CLD_Policy_1.37"/>
 						<item uid="CLD_Policy_1.11"/>
-						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.37"/>
 						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.46"/>
-						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_1.40"/>
-						<entity name="Economic_Output"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<entity name="Employment"/>
-						<item uid="CLD_Policy_1.10"/>
-						<item uid="CLD_Policy_1.15"/>
-						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.12"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.40"/>
+						<entity name="Employment"/>
 						<item uid="CLD_Policy_1.41"/>
+						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.2"/>
+						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.15"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_1.12"/>
@@ -9623,38 +9631,38 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.34"/>
-						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.9"/>
 						<item uid="CLD_Policy_1.35"/>
 						<entity name="Inflation"/>
 						<item uid="CLD_Policy_1.17"/>
-						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.40"/>
-						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.7"/>
 						<entity name="Surface_Temperature_Anomaly"/>
+						<entity name="Government_Revenue"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.45"/>
 						<item uid="CLD_Policy_1.38"/>
 						<item uid="CLD_Policy_1.19"/>
-						<item uid="CLD_Policy_1.1"/>
-						<item uid="CLD_Policy_1.2"/>
 						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.16"/>
 						<item uid="CLD_Policy_1.37"/>
-						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.11"/>
 						<entity name="Speed_of_Energy_Transition"/>
-						<item uid="CLD_Policy_1.32"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.41"/>
+						<item uid="CLD_Policy_1.34"/>
 						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.1"/>
+						<item uid="CLD_Policy_1.2"/>
 						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.15"/>
-						<entity name="Government_Revenue"/>
 						<entity name="Carbon_Tax"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.40"/>
 						<item uid="CLD_Policy_1.46"/>
 						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.41"/>
 						<item uid="CLD_Policy_1.12"/>
 					</isee:visible_list>
 					<isee:highlight_list>
@@ -9674,45 +9682,45 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<isee:visible_list>
 						<entity name="Inflation"/>
 						<item uid="CLD_Policy_1.35"/>
-						<item uid="CLD_Policy_1.39"/>
-						<item uid="CLD_Policy_1.34"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.17"/>
-						<entity name="Government_Revenue"/>
-						<item uid="CLD_Policy_1.11"/>
-						<entity name="Speed_of_Energy_Transition"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.46"/>
-						<item uid="CLD_Policy_1.14"/>
-						<entity name="Carbon_Tax"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.12"/>
 						<entity name="Surface_Temperature_Anomaly"/>
+						<item uid="CLD_Policy_1.45"/>
+						<entity name="Government_Revenue"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_1.40"/>
-						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.18"/>
 						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.9"/>
+						<entity name="Speed_of_Energy_Transition"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.12"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.40"/>
+						<entity name="Carbon_Tax"/>
+						<entity name="Investment"/>
+						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.41"/>
+						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.19"/>
+						<item uid="CLD_Policy_1.36"/>
+						<item uid="CLD_Policy_1.37"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.42"/>
+						<item uid="CLD_Policy_1.38"/>
+						<item uid="CLD_Policy_1.2"/>
 						<item uid="CLD_Policy_1.10"/>
 						<item uid="CLD_Policy_1.16"/>
-						<item uid="CLD_Policy_1.37"/>
-						<item uid="CLD_Policy_1.2"/>
-						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.38"/>
+						<item uid="CLD_Policy_1.39"/>
 						<item uid="CLD_Policy_1.1"/>
-						<item uid="CLD_Policy_1.19"/>
 					</isee:visible_list>
 					<isee:highlight_list>
+						<entity name="Government_Revenue"/>
+						<item uid="CLD_Policy_1.7"/>
 						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.7"/>
 						<item uid="CLD_Policy_1.11"/>
-						<entity name="Government_Revenue"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="292.222">A carbon tax creates a new revenue stream for the government. When the tax is applied to fossil fuels, the government collects more income that can be used for public investment, infrastructure, and climate initiatives. Higher government revenue means higher government spending, and increased economic growth.</text_box>
@@ -9723,47 +9731,47 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
 						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_1.11"/>
-						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<item uid="CLD_Policy_1.34"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.39"/>
-						<item uid="CLD_Policy_1.35"/>
-						<entity name="Government_Revenue"/>
-						<entity name="Employment"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<item uid="CLD_Policy_1.17"/>
-						<entity name="Speed_of_Energy_Transition"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.33"/>
-						<entity name="Inflation"/>
-						<entity name="Carbon_Tax"/>
-						<item uid="CLD_Policy_1.46"/>
-						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.2"/>
-						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.16"/>
-						<item uid="CLD_Policy_1.37"/>
 						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.12"/>
-						<item uid="CLD_Policy_1.38"/>
-						<item uid="CLD_Policy_1.1"/>
-						<item uid="CLD_Policy_1.19"/>
+						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.9"/>
+						<entity name="Speed_of_Energy_Transition"/>
+						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
+						<item uid="CLD_Policy_1.35"/>
+						<item uid="CLD_Policy_1.41"/>
+						<item uid="CLD_Policy_1.34"/>
+						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.33"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.32"/>
+						<entity name="Inflation"/>
+						<item uid="CLD_Policy_1.12"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.46"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.40"/>
+						<entity name="Carbon_Tax"/>
+						<item uid="CLD_Policy_1.36"/>
+						<item uid="CLD_Policy_1.19"/>
+						<item uid="CLD_Policy_1.38"/>
 						<item uid="CLD_Policy_1.15"/>
 						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.2"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.1"/>
+						<item uid="CLD_Policy_1.37"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.42"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_1.40"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Speed_of_Energy_Transition"/>
 						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_1.19"/>
+						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_1.33"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -9774,59 +9782,59 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.7"/>
-						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<item uid="CLD_Policy_1.34"/>
-						<item uid="CLD_Policy_1.20"/>
-						<item uid="CLD_Policy_1.38"/>
-						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.2"/>
-						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.11"/>
-						<item uid="CLD_Policy_1.17"/>
-						<item uid="CLD_Policy_1.23"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<entity name="Employment"/>
-						<item uid="CLD_Policy_1.8"/>
 						<entity name="Speed_of_Energy_Transition"/>
+						<item uid="CLD_Policy_1.36"/>
+						<item uid="CLD_Policy_1.38"/>
+						<entity name="Government_Revenue"/>
+						<item uid="CLD_Policy_1.45"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.8"/>
+						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
+						<item uid="CLD_Policy_1.23"/>
+						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.41"/>
+						<entity name="Bankruptcies_Stranded_Assets"/>
+						<entity name="Employment"/>
 						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.33"/>
-						<entity name="Bankruptcies_Stranded_Assets"/>
-						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.12"/>
-						<item uid="CLD_Policy_1.19"/>
-						<item uid="CLD_Policy_1.1"/>
 						<item uid="CLD_Policy_1.15"/>
-						<item uid="CLD_Policy_1.10"/>
-						<item uid="CLD_Policy_1.39"/>
-						<entity name="Government_Revenue"/>
-						<item uid="CLD_Policy_1.37"/>
 						<item uid="CLD_Policy_1.16"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.46"/>
-						<entity name="Carbon_Tax"/>
-						<entity name="Surface_Temperature_Anomaly"/>
-						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.20"/>
+						<item uid="CLD_Policy_1.1"/>
+						<item uid="CLD_Policy_1.2"/>
 						<item uid="CLD_Policy_1.44"/>
+						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.12"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.40"/>
+						<entity name="Carbon_Tax"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.19"/>
+						<entity name="Surface_Temperature_Anomaly"/>
+						<item uid="CLD_Policy_1.42"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.37"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<entity name="Economic_Output"/>
+						<entity name="Inflation"/>
 						<item uid="CLD_Policy_1.35"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_1.33"/>
+						<entity name="Employment"/>
 						<entity name="Bankruptcies_Stranded_Assets"/>
 						<entity name="Speed_of_Energy_Transition"/>
 						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.23"/>
 						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
+						<item uid="CLD_Policy_1.44"/>
 						<item uid="CLD_Policy_1.20"/>
 						<item uid="CLD_Policy_1.8"/>
-						<entity name="Employment"/>
-						<item uid="CLD_Policy_1.44"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="375.96">When the energy system shifts rapidly toward renewables, fossil-intensive industries can lose value quickly. Power plants, coal mines, and related infrastructure may become unprofitable, go bankrupt and become stranded assets. Rising bankruptcies put pressure on the financial system, reducing lending and therefore investment.  To restart lending and investment, governments may bailout the banks to try to stabilize the system. These bailouts support continued investment, but they also reflect underlying economic stress that can ripple through employment and overall growth.</text_box>
@@ -9836,57 +9844,57 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.20"/>
-						<item uid="CLD_Policy_1.34"/>
-						<item uid="CLD_Policy_1.38"/>
-						<entity name="Bank_Bailouts"/>
-						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.36"/>
+						<item uid="CLD_Policy_1.38"/>
 						<item uid="CLD_Policy_1.2"/>
-						<item uid="CLD_Policy_1.17"/>
-						<item uid="CLD_Policy_1.26"/>
-						<item uid="CLD_Policy_1.23"/>
-						<item uid="CLD_Policy_1.21"/>
-						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.11"/>
-						<entity name="Speed_of_Energy_Transition"/>
 						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.21"/>
+						<item uid="CLD_Policy_1.8"/>
+						<entity name="Speed_of_Energy_Transition"/>
+						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
+						<item uid="CLD_Policy_1.23"/>
 						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.46"/>
-						<entity name="Carbon_Tax"/>
-						<item uid="CLD_Policy_1.39"/>
-						<entity name="Government_Revenue"/>
 						<item uid="CLD_Policy_1.12"/>
+						<item uid="CLD_Policy_1.26"/>
+						<entity name="Inflation"/>
+						<entity name="Investment"/>
+						<entity name="Carbon_Tax"/>
+						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.37"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.42"/>
+						<entity name="Government_Revenue"/>
+						<item uid="CLD_Policy_1.45"/>
+						<entity name="Employment"/>
+						<entity name="Bankruptcies_Stranded_Assets"/>
+						<item uid="CLD_Policy_1.34"/>
+						<entity name="Bank_Bailouts"/>
 						<item uid="CLD_Policy_1.41"/>
 						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.1"/>
-						<item uid="CLD_Policy_1.19"/>
+						<item uid="CLD_Policy_1.17"/>
 						<item uid="CLD_Policy_1.9"/>
-						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.18"/>
 						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<item uid="CLD_Policy_1.8"/>
-						<item uid="CLD_Policy_1.40"/>
 						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.19"/>
 						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_1.33"/>
-						<entity name="Bankruptcies_Stranded_Assets"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.16"/>
-						<item uid="CLD_Policy_1.37"/>
 						<item uid="CLD_Policy_1.35"/>
-						<item uid="CLD_Policy_1.44"/>
 						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.44"/>
 						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.20"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.1"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Bank_Bailouts"/>
 						<entity name="Investment"/>
+						<entity name="Economic_Output"/>
 						<item uid="CLD_Policy_1.21"/>
 						<item uid="CLD_Policy_1.14"/>
-						<entity name="Economic_Output"/>
 						<entity name="Bankruptcies_Stranded_Assets"/>
 						<item uid="CLD_Policy_1.26"/>
 					</isee:highlight_list>
@@ -9898,50 +9906,50 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
+						<item uid="CLD_Policy_1.21"/>
 						<item uid="CLD_Policy_1.8"/>
 						<item uid="CLD_Policy_1.9"/>
-						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_1.16"/>
-						<item uid="CLD_Policy_1.37"/>
-						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.23"/>
 						<entity name="Speed_of_Energy_Transition"/>
 						<item uid="CLD_Policy_1.26"/>
-						<item uid="CLD_Policy_1.17"/>
-						<item uid="CLD_Policy_1.20"/>
-						<item uid="CLD_Policy_1.34"/>
-						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.21"/>
+						<entity name="Surface_Temperature_Anomaly"/>
 						<entity name="Government_Revenue"/>
-						<item uid="CLD_Policy_1.39"/>
-						<item uid="CLD_Policy_1.2"/>
-						<item uid="CLD_Policy_1.36"/>
-						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.45"/>
+						<item uid="CLD_Policy_1.19"/>
 						<item uid="CLD_Policy_1.11"/>
-						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.37"/>
+						<item uid="CLD_Policy_1.42"/>
+						<item uid="CLD_Policy_1.23"/>
+						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
+						<item uid="CLD_Policy_1.36"/>
+						<entity name="Inflation"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.40"/>
 						<entity name="Carbon_Tax"/>
 						<item uid="CLD_Policy_1.46"/>
-						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.18"/>
 						<item uid="CLD_Policy_1.35"/>
-						<item uid="CLD_Policy_1.44"/>
 						<entity name="Bank_Bailouts"/>
-						<item uid="CLD_Policy_1.38"/>
-						<item uid="CLD_Policy_1.19"/>
-						<item uid="CLD_Policy_1.1"/>
 						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.12"/>
-						<item uid="CLD_Policy_1.15"/>
-						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.34"/>
 						<entity name="Bankruptcies_Stranded_Assets"/>
-						<item uid="CLD_Policy_1.33"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<entity name="Employment"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.12"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.32"/>
+						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.44"/>
+						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.2"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.20"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.1"/>
+						<item uid="CLD_Policy_1.38"/>
+						<item uid="CLD_Policy_1.33"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_1.40"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_1.32"/>
@@ -9958,59 +9966,59 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.20"/>
-						<item uid="CLD_Policy_1.34"/>
-						<item uid="CLD_Policy_1.38"/>
-						<entity name="Bank_Bailouts"/>
-						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<item uid="CLD_Policy_1.2"/>
 						<item uid="CLD_Policy_1.36"/>
-						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.38"/>
+						<item uid="CLD_Policy_1.2"/>
+						<item uid="CLD_Policy_1.21"/>
+						<item uid="CLD_Policy_1.8"/>
 						<item uid="CLD_Policy_1.33"/>
-						<entity name="Bankruptcies_Stranded_Assets"/>
+						<entity name="Speed_of_Energy_Transition"/>
+						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
 						<item uid="CLD_Policy_1.23"/>
 						<item uid="CLD_Policy_1.26"/>
-						<item uid="CLD_Policy_1.21"/>
 						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.40"/>
-						<entity name="Economic_Output"/>
 						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.7"/>
-						<item uid="CLD_Policy_1.18"/>
-						<entity name="Employment"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<item uid="CLD_Policy_1.8"/>
-						<item uid="CLD_Policy_1.11"/>
-						<entity name="Speed_of_Energy_Transition"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.1"/>
-						<item uid="CLD_Policy_1.19"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.12"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.44"/>
-						<item uid="CLD_Policy_1.35"/>
-						<entity name="Carbon_Tax"/>
-						<item uid="CLD_Policy_1.46"/>
-						<item uid="CLD_Policy_1.14"/>
 						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.16"/>
-						<item uid="CLD_Policy_1.37"/>
-						<item uid="CLD_Policy_1.39"/>
 						<entity name="Government_Revenue"/>
+						<item uid="CLD_Policy_1.9"/>
+						<item uid="CLD_Policy_1.34"/>
+						<entity name="Bank_Bailouts"/>
+						<item uid="CLD_Policy_1.41"/>
+						<entity name="Employment"/>
+						<entity name="Bankruptcies_Stranded_Assets"/>
+						<item uid="CLD_Policy_1.19"/>
+						<item uid="CLD_Policy_1.35"/>
+						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
+						<item uid="CLD_Policy_1.42"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.37"/>
+						<entity name="Carbon_Tax"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.46"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.12"/>
+						<item uid="CLD_Policy_1.32"/>
 						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.20"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.1"/>
 						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.44"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_1.32"/>
+						<entity name="Economic_Output"/>
 						<entity name="Government_Revenue"/>
+						<entity name="Investment"/>
 						<item uid="CLD_Policy_1.7"/>
 						<item uid="CLD_Policy_1.9"/>
-						<entity name="Economic_Output"/>
 						<entity name="Employment"/>
-						<entity name="Investment"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="149.046" y="119.091" width="325" height="275">When more people are employed, they pay income taxes and spend more, which boosts business activity and government revenue. When employment declines, tax collections fall and public budgets weaken. Economic growth has the same effect: a stronger economy raises revenue, while slow growth reduces it. These pressures shape how well governments can respond to economic or climate challenges.</text_box>
@@ -10020,49 +10028,49 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_1.7"/>
-						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
-						<entity name="Bank_Bailouts"/>
 						<item uid="CLD_Policy_1.38"/>
-						<item uid="CLD_Policy_1.20"/>
-						<item uid="CLD_Policy_1.34"/>
-						<item uid="CLD_Policy_1.36"/>
 						<item uid="CLD_Policy_1.2"/>
-						<item uid="CLD_Policy_1.18"/>
-						<item uid="CLD_Policy_1.21"/>
-						<entity name="Inflation"/>
-						<item uid="CLD_Policy_1.23"/>
-						<item uid="CLD_Policy_1.26"/>
-						<item uid="CLD_Policy_1.17"/>
-						<item uid="CLD_Policy_1.33"/>
-						<entity name="Bankruptcies_Stranded_Assets"/>
-						<item uid="CLD_Policy_1.11"/>
-						<entity name="Speed_of_Energy_Transition"/>
-						<item uid="CLD_Policy_1.32"/>
-						<item uid="CLD_Policy_1.40"/>
-						<entity name="Economic_Output"/>
-						<entity name="Surface_Temperature_Anomaly"/>
-						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
-						<entity name="Employment"/>
-						<item uid="CLD_Policy_1.8"/>
+						<item uid="CLD_Policy_1.36"/>
 						<item uid="CLD_Policy_1.9"/>
-						<item uid="CLD_Policy_1.1"/>
-						<item uid="CLD_Policy_1.19"/>
-						<entity name="Investment"/>
-						<item uid="CLD_Policy_1.39"/>
-						<entity name="Government_Revenue"/>
-						<item uid="CLD_Policy_1.14"/>
-						<item uid="CLD_Policy_1.46"/>
-						<entity name="Carbon_Tax"/>
-						<item uid="CLD_Policy_1.15"/>
-						<item uid="CLD_Policy_1.10"/>
-						<item uid="CLD_Policy_1.41"/>
-						<item uid="CLD_Policy_1.12"/>
+						<entity name="Speed_of_Energy_Transition"/>
+						<item uid="CLD_Policy_1.21"/>
+						<item uid="CLD_Policy_1.8"/>
+						<item uid="CLD_Policy_1.7"/>
+						<item uid="CLD_Policy_1.17"/>
+						<item uid="CLD_Policy_1.26"/>
+						<entity name="Inflation"/>
+						<entity name='"Solar-Wind-Nuclear_Subsidies"'/>
+						<item uid="CLD_Policy_1.23"/>
+						<item uid="CLD_Policy_1.33"/>
+						<item uid="CLD_Policy_1.32"/>
+						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_1.45"/>
-						<item uid="CLD_Policy_1.42"/>
-						<item uid="CLD_Policy_1.16"/>
+						<entity name="Employment"/>
+						<entity name="Bankruptcies_Stranded_Assets"/>
+						<entity name="Bank_Bailouts"/>
+						<item uid="CLD_Policy_1.34"/>
+						<item uid="CLD_Policy_1.41"/>
+						<item uid="CLD_Policy_1.19"/>
+						<entity name="Government_Revenue"/>
+						<entity name="Carbon_Tax"/>
+						<entity name="Investment"/>
+						<item uid="CLD_Policy_1.40"/>
+						<item uid="CLD_Policy_1.46"/>
+						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_1.18"/>
+						<entity name="Investment_Growth_Relative_to_Overall_Economic_Growth"/>
 						<item uid="CLD_Policy_1.37"/>
+						<item uid="CLD_Policy_1.11"/>
+						<item uid="CLD_Policy_1.42"/>
+						<item uid="CLD_Policy_1.15"/>
+						<item uid="CLD_Policy_1.20"/>
+						<item uid="CLD_Policy_1.16"/>
+						<item uid="CLD_Policy_1.39"/>
+						<item uid="CLD_Policy_1.1"/>
 						<item uid="CLD_Policy_1.44"/>
+						<item uid="CLD_Policy_1.10"/>
+						<item uid="CLD_Policy_1.14"/>
+						<item uid="CLD_Policy_1.12"/>
 						<item uid="CLD_Policy_1.35"/>
 					</isee:visible_list>
 					<isee:highlight_list>
@@ -10153,33 +10161,33 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<model name="CLD_Policy_2"/>
 					<isee:visible_list>
 						<item uid="CLD_Policy_2.121"/>
-						<item uid="CLD_Policy_2.120"/>
-						<item uid="CLD_Policy_2.117"/>
 						<item uid="CLD_Policy_2.129"/>
+						<item uid="CLD_Policy_2.120"/>
 						<entity name="Perceived_Climate_Change_Risk"/>
-						<item uid="CLD_Policy_2.116"/>
-						<item uid="CLD_Policy_2.112"/>
 						<item uid="CLD_Policy_2.131"/>
 						<entity name="Animal_Product_Demand"/>
-						<entity name="CH₄_Emissions"/>
-						<item uid="CLD_Policy_2.118"/>
-						<entity name="Livestock_Production"/>
-						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
+						<item uid="CLD_Policy_2.112"/>
 						<entity name="Surface_Temperature_Anomaly"/>
+						<entity name="CH₄_Emissions"/>
+						<item uid="CLD_Policy_2.116"/>
+						<item uid="CLD_Policy_2.118"/>
+						<item uid="CLD_Policy_2.117"/>
+						<entity name="Livestock_Production"/>
 						<item uid="CLD_Policy_2.132"/>
+						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<item uid="CLD_Policy_2.121"/>
-						<item uid="CLD_Policy_2.116"/>
-						<item uid="CLD_Policy_2.120"/>
-						<item uid="CLD_Policy_2.117"/>
-						<entity name="Perceived_Climate_Change_Risk"/>
 						<item uid="CLD_Policy_2.129"/>
+						<item uid="CLD_Policy_2.120"/>
+						<entity name="Perceived_Climate_Change_Risk"/>
+						<item uid="CLD_Policy_2.116"/>
 						<item uid="CLD_Policy_2.118"/>
+						<item uid="CLD_Policy_2.117"/>
 						<entity name="Livestock_Production"/>
 						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
-						<entity name="Surface_Temperature_Anomaly"/>
 						<entity name="Animal_Product_Demand"/>
+						<entity name="Surface_Temperature_Anomaly"/>
 						<entity name="CH₄_Emissions"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10190,42 +10198,42 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_2"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_2.120"/>
+						<entity name="Perceived_Climate_Change_Risk"/>
 						<item uid="CLD_Policy_2.110"/>
+						<item uid="CLD_Policy_2.117"/>
+						<item uid="CLD_Policy_2.129"/>
 						<item uid="CLD_Policy_2.121"/>
 						<entity name="Livestock_Production"/>
-						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
-						<item uid="CLD_Policy_2.118"/>
-						<entity name="CH₄_Emissions"/>
-						<item uid="CLD_Policy_2.129"/>
-						<entity name="Perceived_Climate_Change_Risk"/>
-						<entity name="Animal_Product_Demand"/>
+						<item uid="CLD_Policy_2.120"/>
 						<entity name="Carbon_Uptake_by_Forests"/>
-						<item uid="CLD_Policy_2.131"/>
-						<item uid="CLD_Policy_2.123"/>
-						<item uid="CLD_Policy_2.117"/>
-						<entity name="Land_Used_for_Food_and_Feed_Production"/>
+						<item uid="CLD_Policy_2.118"/>
 						<item uid="CLD_Policy_2.116"/>
+						<entity name="Land_Used_for_Food_and_Feed_Production"/>
 						<item uid="CLD_Policy_2.112"/>
+						<entity name="Surface_Temperature_Anomaly"/>
+						<entity name="CH₄_Emissions"/>
 						<item uid="CLD_Policy_2.122"/>
 						<item uid="CLD_Policy_2.114"/>
-						<entity name="Forest_Area"/>
+						<item uid="CLD_Policy_2.131"/>
+						<entity name="Animal_Product_Demand"/>
 						<item uid="CLD_Policy_2.113"/>
+						<entity name="Forest_Area"/>
 						<item uid="CLD_Policy_2.132"/>
-						<entity name="Surface_Temperature_Anomaly"/>
+						<item uid="CLD_Policy_2.123"/>
+						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Perceived_Climate_Change_Risk"/>
-						<entity name="Land_Used_for_Food_and_Feed_Production"/>
-						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
-						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_2.121"/>
-						<item uid="CLD_Policy_2.123"/>
-						<item uid="CLD_Policy_2.120"/>
-						<entity name="Forest_Area"/>
 						<item uid="CLD_Policy_2.114"/>
 						<item uid="CLD_Policy_2.113"/>
+						<entity name="Land_Used_for_Food_and_Feed_Production"/>
+						<entity name="Surface_Temperature_Anomaly"/>
+						<item uid="CLD_Policy_2.121"/>
+						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
+						<item uid="CLD_Policy_2.123"/>
 						<item uid="CLD_Policy_2.122"/>
+						<entity name="Forest_Area"/>
+						<item uid="CLD_Policy_2.120"/>
 						<entity name="Carbon_Uptake_by_Forests"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10236,49 +10244,49 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_2"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_2.110"/>
-						<item uid="CLD_Policy_2.121"/>
-						<item uid="CLD_Policy_2.129"/>
 						<entity name="Perceived_Climate_Change_Risk"/>
-						<entity name="CH₄_Emissions"/>
-						<item uid="CLD_Policy_2.131"/>
+						<item uid="CLD_Policy_2.110"/>
+						<item uid="CLD_Policy_2.129"/>
+						<item uid="CLD_Policy_2.121"/>
 						<entity name="Carbon_Uptake_by_Forests"/>
-						<entity name="Animal_Product_Demand"/>
 						<item uid="CLD_Policy_2.120"/>
-						<item uid="CLD_Policy_2.111"/>
-						<item uid="CLD_Policy_2.123"/>
-						<item uid="CLD_Policy_2.117"/>
 						<entity name="Land_Used_for_Food_and_Feed_Production"/>
-						<item uid="CLD_Policy_2.116"/>
+						<entity name="CH₄_Emissions"/>
 						<item uid="CLD_Policy_2.112"/>
+						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_2.126"/>
+						<item uid="CLD_Policy_2.131"/>
 						<item uid="CLD_Policy_2.114"/>
+						<entity name="Animal_Product_Demand"/>
+						<item uid="CLD_Policy_2.113"/>
 						<item uid="CLD_Policy_2.122"/>
 						<entity name="Forest_Area"/>
-						<item uid="CLD_Policy_2.113"/>
+						<item uid="CLD_Policy_2.117"/>
+						<item uid="CLD_Policy_2.111"/>
 						<entity name="Livestock_Production"/>
-						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
+						<item uid="CLD_Policy_2.116"/>
 						<item uid="CLD_Policy_2.118"/>
 						<item uid="CLD_Policy_2.132"/>
-						<entity name="Surface_Temperature_Anomaly"/>
+						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
+						<item uid="CLD_Policy_2.123"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<entity name="Land_Used_for_Food_and_Feed_Production"/>
-						<item uid="CLD_Policy_2.116"/>
-						<item uid="CLD_Policy_2.121"/>
 						<entity name="Perceived_Climate_Change_Risk"/>
-						<item uid="CLD_Policy_2.120"/>
-						<item uid="CLD_Policy_2.117"/>
-						<item uid="CLD_Policy_2.123"/>
-						<entity name="Livestock_Production"/>
-						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
-						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_2.126"/>
+						<item uid="CLD_Policy_2.116"/>
 						<entity name="Forest_Area"/>
-						<item uid="CLD_Policy_2.114"/>
-						<item uid="CLD_Policy_2.113"/>
-						<entity name="Animal_Product_Demand"/>
+						<item uid="CLD_Policy_2.121"/>
+						<item uid="CLD_Policy_2.117"/>
+						<entity name="Livestock_Production"/>
+						<item uid="CLD_Policy_2.120"/>
 						<entity name="Carbon_Uptake_by_Forests"/>
+						<item uid="CLD_Policy_2.123"/>
+						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
+						<item uid="CLD_Policy_2.113"/>
+						<entity name="Land_Used_for_Food_and_Feed_Production"/>
+						<entity name="Surface_Temperature_Anomaly"/>
+						<item uid="CLD_Policy_2.114"/>
+						<entity name="Animal_Product_Demand"/>
+						<item uid="CLD_Policy_2.126"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="298.224">When demand for animal products rises, livestock production expands and more land is used for food and feed production. This reduces forest area and lowers carbon uptake, allowing more CO₂ to remain in the atmosphere and increasing surface temperature anomaly. Higher temperatures raise perceived climate risk, strengthening dietary shifts toward plant-based foods, which reduce animal product demand and contract livestock production. This creates a balancing feedback driven by climate impacts.
@@ -10289,53 +10297,53 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_2"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_2.128"/>
 						<item uid="CLD_Policy_2.116"/>
-						<entity name="Land_Used_for_Food_and_Feed_Production"/>
-						<item uid="CLD_Policy_2.121"/>
-						<item uid="CLD_Policy_2.110"/>
-						<item uid="CLD_Policy_2.109"/>
-						<entity name="Synthetic_Fertilizer_Production"/>
-						<item uid="CLD_Policy_2.118"/>
-						<item uid="CLD_Policy_2.119"/>
-						<entity name="Livestock_Production"/>
-						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
-						<item uid="CLD_Policy_2.112"/>
 						<entity name="Perceived_Climate_Change_Risk"/>
+						<item uid="CLD_Policy_2.110"/>
 						<item uid="CLD_Policy_2.129"/>
-						<entity name="CH₄_Emissions"/>
-						<entity name="Animal_Product_Demand"/>
-						<entity name="Carbon_Uptake_by_Forests"/>
-						<item uid="CLD_Policy_2.131"/>
+						<item uid="CLD_Policy_2.121"/>
 						<item uid="CLD_Policy_2.122"/>
+						<item uid="CLD_Policy_2.119"/>
+						<item uid="CLD_Policy_2.118"/>
+						<entity name="Livestock_Production"/>
+						<entity name="Land_Used_for_Food_and_Feed_Production"/>
+						<item uid="CLD_Policy_2.109"/>
+						<entity name="Surface_Temperature_Anomaly"/>
+						<entity name="CH₄_Emissions"/>
+						<item uid="CLD_Policy_2.112"/>
 						<item uid="CLD_Policy_2.114"/>
-						<entity name="Forest_Area"/>
+						<item uid="CLD_Policy_2.131"/>
+						<entity name="Animal_Product_Demand"/>
 						<item uid="CLD_Policy_2.113"/>
+						<entity name="Forest_Area"/>
+						<item uid="CLD_Policy_2.126"/>
 						<item uid="CLD_Policy_2.127"/>
 						<entity name="N₂O_Emissions"/>
-						<item uid="CLD_Policy_2.126"/>
-						<item uid="CLD_Policy_2.123"/>
-						<item uid="CLD_Policy_2.117"/>
+						<item uid="CLD_Policy_2.128"/>
+						<entity name="Synthetic_Fertilizer_Production"/>
 						<item uid="CLD_Policy_2.120"/>
+						<entity name="Carbon_Uptake_by_Forests"/>
+						<item uid="CLD_Policy_2.117"/>
 						<item uid="CLD_Policy_2.111"/>
 						<item uid="CLD_Policy_2.132"/>
-						<entity name="Surface_Temperature_Anomaly"/>
+						<item uid="CLD_Policy_2.123"/>
+						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<entity name="Synthetic_Fertilizer_Production"/>
 						<item uid="CLD_Policy_2.116"/>
-						<entity name="N₂O_Emissions"/>
 						<item uid="CLD_Policy_2.127"/>
-						<item uid="CLD_Policy_2.128"/>
+						<entity name="N₂O_Emissions"/>
 						<item uid="CLD_Policy_2.121"/>
+						<item uid="CLD_Policy_2.117"/>
 						<entity name="Livestock_Production"/>
 						<entity name="Diet_Shift_towards_Plant_Based_Foods"/>
 						<item uid="CLD_Policy_2.119"/>
 						<entity name="Surface_Temperature_Anomaly"/>
-						<item uid="CLD_Policy_2.120"/>
-						<item uid="CLD_Policy_2.117"/>
-						<entity name="Perceived_Climate_Change_Risk"/>
 						<entity name="Animal_Product_Demand"/>
+						<entity name="Synthetic_Fertilizer_Production"/>
+						<item uid="CLD_Policy_2.128"/>
+						<item uid="CLD_Policy_2.120"/>
+						<entity name="Perceived_Climate_Change_Risk"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="309.318">When surface temperature anomaly increases, perceived climate risk rises and people shift toward plant-based diets. This reduces animal product demand and lowers livestock production. As livestock declines, less manure is available, increasing reliance on synthetic fertilizer production. Higher fertilizer use raises N₂O emissions, further increasing surface temperature anomaly. This creates a reinforcing feedback where climate-driven dietary change amplifies warming through agricultural nutrient dynamics.</text_box>
@@ -10375,8 +10383,8 @@ This change begins at the demand level. It reflects shifting values and concern 
 					<isee:highlight_list>
 						<item uid="CLD_Policy_2.129"/>
 						<entity name="Livestock_Production"/>
-						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_2.118"/>
+						<entity name="Surface_Temperature_Anomaly"/>
 						<entity name="CH₄_Emissions"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10389,12 +10397,12 @@ When livestock production increases, methane emissions rise. When livestock prod
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_2"/>
 					<isee:highlight_list>
-						<entity name="Synthetic_Fertilizer_Production"/>
 						<entity name="Livestock_Production"/>
 						<item uid="CLD_Policy_2.119"/>
 						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_2.127"/>
 						<entity name="N₂O_Emissions"/>
+						<entity name="Synthetic_Fertilizer_Production"/>
 						<item uid="CLD_Policy_2.128"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10427,9 +10435,9 @@ As agricultural land demand falls, forests regrow with a long delay. Changes in 
 						<entity name="Carbon_Uptake_by_Forests"/>
 						<entity name="Surface_Temperature_Anomaly"/>
 						<item uid="CLD_Policy_2.125"/>
+						<entity name="Forest_Area"/>
 						<item uid="CLD_Policy_2.113"/>
 						<item uid="CLD_Policy_2.114"/>
-						<entity name="Forest_Area"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="362.727">When forestation policy is implemented, forest area increases through restoration and planting initiatives. Unlike dietary change, which reduces land pressure indirectly, forestation acts immediately on land cover.
@@ -10547,21 +10555,21 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<model name="CLD_Policy_3"/>
 					<isee:visible_list>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_3.3"/>
+						<item uid="CLD_Policy_3.20"/>
 						<item uid="CLD_Policy_3.4"/>
 						<item uid="CLD_Policy_3.19"/>
-						<item uid="CLD_Policy_3.8"/>
 						<entity name="Energy_Investment"/>
-						<item uid="CLD_Policy_3.20"/>
-						<item uid="CLD_Policy_3.2"/>
+						<item uid="CLD_Policy_3.8"/>
 						<entity name="Energy_Production_Transformation"/>
+						<item uid="CLD_Policy_3.3"/>
+						<item uid="CLD_Policy_3.2"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Energy_Investment"/>
 						<entity name="Energy_Production_Transformation"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_3.2"/>
 						<item uid="CLD_Policy_3.4"/>
+						<item uid="CLD_Policy_3.2"/>
 						<item uid="CLD_Policy_3.3"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10574,28 +10582,28 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<isee:visible_list>
 						<item uid="CLD_Policy_3.20"/>
 						<entity name="Economic_Output"/>
-						<item uid="CLD_Policy_3.9"/>
 						<entity name="Energy_Investment"/>
 						<item uid="CLD_Policy_3.19"/>
 						<item uid="CLD_Policy_3.8"/>
-						<item uid="CLD_Policy_3.7"/>
 						<entity name="Transition_Malinvestment"/>
-						<item uid="CLD_Policy_3.3"/>
-						<item uid="CLD_Policy_3.4"/>
-						<item uid="CLD_Policy_3.5"/>
-						<item uid="CLD_Policy_3.6"/>
-						<entity name="Inflation"/>
 						<entity name="Energy_Production_Transformation"/>
+						<item uid="CLD_Policy_3.5"/>
+						<item uid="CLD_Policy_3.7"/>
+						<item uid="CLD_Policy_3.3"/>
 						<item uid="CLD_Policy_3.2"/>
+						<item uid="CLD_Policy_3.6"/>
+						<item uid="CLD_Policy_3.9"/>
+						<item uid="CLD_Policy_3.4"/>
+						<entity name="Inflation"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Economic_Output"/>
 						<entity name="Inflation"/>
-						<entity name="Energy_Production_Transformation"/>
 						<item uid="CLD_Policy_3.4"/>
-						<item uid="CLD_Policy_3.7"/>
+						<entity name="Energy_Production_Transformation"/>
 						<entity name="Transition_Malinvestment"/>
 						<item uid="CLD_Policy_3.6"/>
+						<item uid="CLD_Policy_3.7"/>
 						<item uid="CLD_Policy_3.5"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10606,24 +10614,24 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_3"/>
 					<isee:visible_list>
-						<entity name="Energy_Investment"/>
-						<entity name="Stranded_Fossil_Energy_Assets"/>
-						<item uid="CLD_Policy_3.20"/>
-						<item uid="CLD_Policy_3.10"/>
-						<item uid="CLD_Policy_3.9"/>
-						<entity name="Economic_Output"/>
-						<entity name="Inflation"/>
-						<entity name="Energy_Production_Transformation"/>
-						<item uid="CLD_Policy_3.6"/>
-						<item uid="CLD_Policy_3.5"/>
-						<item uid="CLD_Policy_3.11"/>
-						<item uid="CLD_Policy_3.12"/>
-						<item uid="CLD_Policy_3.7"/>
-						<entity name="Transition_Malinvestment"/>
 						<item uid="CLD_Policy_3.19"/>
-						<item uid="CLD_Policy_3.3"/>
-						<item uid="CLD_Policy_3.4"/>
+						<item uid="CLD_Policy_3.20"/>
+						<entity name="Energy_Investment"/>
+						<item uid="CLD_Policy_3.10"/>
+						<item uid="CLD_Policy_3.6"/>
+						<entity name="Stranded_Fossil_Energy_Assets"/>
 						<item uid="CLD_Policy_3.2"/>
+						<item uid="CLD_Policy_3.3"/>
+						<entity name="Economic_Output"/>
+						<entity name="Energy_Production_Transformation"/>
+						<entity name="Transition_Malinvestment"/>
+						<item uid="CLD_Policy_3.5"/>
+						<item uid="CLD_Policy_3.7"/>
+						<item uid="CLD_Policy_3.12"/>
+						<item uid="CLD_Policy_3.4"/>
+						<item uid="CLD_Policy_3.11"/>
+						<entity name="Inflation"/>
+						<item uid="CLD_Policy_3.9"/>
 						<item uid="CLD_Policy_3.8"/>
 					</isee:visible_list>
 					<isee:highlight_list>
@@ -10671,9 +10679,9 @@ This rapid response drives transformation in the energy production system. Howev
 					<model name="CLD_Policy_3"/>
 					<isee:highlight_list>
 						<entity name="Energy_Investment"/>
-						<item uid="CLD_Policy_3.2"/>
 						<entity name="Energy_Production_Transformation"/>
 						<entity name="Economic_Output"/>
+						<item uid="CLD_Policy_3.2"/>
 						<item uid="CLD_Policy_3.3"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10828,12 +10836,12 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<entity name="Atmospheric_CO₂"/>
 						<item uid="CLD_Policy_4.32"/>
 						<item uid="CLD_Policy_4.14"/>
 						<item uid="CLD_Policy_4.22"/>
 						<item uid="CLD_Policy_4.16"/>
 						<entity name="Land_Carbon_Uptake"/>
+						<entity name="Atmospheric_CO₂"/>
 						<item uid="CLD_Policy_4.33"/>
 					</isee:visible_list>
 					<isee:highlight_list>
@@ -10850,15 +10858,15 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_4.33"/>
+						<item uid="CLD_Policy_4.23"/>
 						<entity name="Ocean_Carbon_Uptake"/>
 						<item uid="CLD_Policy_4.15"/>
 						<item uid="CLD_Policy_4.32"/>
+						<item uid="CLD_Policy_4.33"/>
 						<entity name="Atmospheric_CO₂"/>
 						<item uid="CLD_Policy_4.22"/>
 						<item uid="CLD_Policy_4.14"/>
 						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.23"/>
 						<item uid="CLD_Policy_4.16"/>
 						<item uid="CLD_Policy_4.17"/>
 					</isee:visible_list>
@@ -10876,32 +10884,32 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_4.9"/>
-						<entity name="Atmospheric_CO₂"/>
-						<item uid="CLD_Policy_4.2"/>
+						<item uid="CLD_Policy_4.24"/>
 						<item uid="CLD_Policy_4.22"/>
-						<entity name="Methane_Lifetime"/>
+						<item uid="CLD_Policy_4.33"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.8"/>
+						<item uid="CLD_Policy_4.23"/>
 						<item uid="CLD_Policy_4.14"/>
 						<item uid="CLD_Policy_4.15"/>
+						<entity name="Methane_Lifetime"/>
 						<entity name="Ocean_Carbon_Uptake"/>
 						<item uid="CLD_Policy_4.32"/>
-						<item uid="CLD_Policy_4.8"/>
-						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.33"/>
-						<entity name="Radiative_Forcing"/>
-						<item uid="CLD_Policy_4.17"/>
 						<item uid="CLD_Policy_4.16"/>
-						<item uid="CLD_Policy_4.24"/>
+						<item uid="CLD_Policy_4.2"/>
+						<entity name="Surface_Temperature"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.9"/>
+						<item uid="CLD_Policy_4.17"/>
 						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.23"/>
 					</isee:visible_list>
 					<isee:highlight_list>
 						<entity name="Methane_Lifetime"/>
 						<item uid="CLD_Policy_4.9"/>
 						<item uid="CLD_Policy_4.8"/>
 						<entity name="Radiative_Forcing"/>
-						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.2"/>
+						<entity name="Surface_Temperature"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="298.224">When methane lifetime increases, methane remains longer in the atmosphere, increasing radiative forcing and surface temperature. Higher temperatures accelerate atmospheric chemical reactions that reduce methane lifetime. This shortens methane persistence in the atmosphere and limits further increases in radiative forcing. This creates a balancing feedback loop regulating methane’s contribution to warming.</text_box>
@@ -10911,40 +10919,40 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<entity name="Atmospheric_CO₂"/>
-						<item uid="CLD_Policy_4.9"/>
-						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.16"/>
-						<item uid="CLD_Policy_4.24"/>
-						<item uid="CLD_Policy_4.11"/>
-						<entity name="Methane_Lifetime"/>
-						<item uid="CLD_Policy_4.22"/>
-						<item uid="CLD_Policy_4.14"/>
-						<entity name="Radiative_Forcing"/>
-						<item uid="CLD_Policy_4.33"/>
-						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.32"/>
 						<item uid="CLD_Policy_4.8"/>
-						<entity name="Ozone_Lifetime"/>
-						<item uid="CLD_Policy_4.10"/>
-						<item uid="CLD_Policy_4.17"/>
+						<item uid="CLD_Policy_4.24"/>
+						<entity name="Land_Carbon_Uptake"/>
 						<item uid="CLD_Policy_4.2"/>
-						<item uid="CLD_Policy_4.25"/>
+						<entity name="Surface_Temperature"/>
+						<item uid="CLD_Policy_4.16"/>
+						<item uid="CLD_Policy_4.11"/>
+						<item uid="CLD_Policy_4.9"/>
+						<item uid="CLD_Policy_4.17"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.33"/>
 						<item uid="CLD_Policy_4.23"/>
-						<item uid="CLD_Policy_4.15"/>
+						<item uid="CLD_Policy_4.22"/>
+						<item uid="CLD_Policy_4.32"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.10"/>
+						<entity name="Ozone_Lifetime"/>
 						<entity name="Ocean_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.25"/>
+						<item uid="CLD_Policy_4.14"/>
+						<item uid="CLD_Policy_4.15"/>
+						<entity name="Methane_Lifetime"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<entity name="Sea_Level_Rise"/>
 						<entity name="Climate_Impacts"/>
-						<item uid="CLD_Policy_4.4"/>
-						<item uid="CLD_Policy_4.2"/>
-						<entity name="Ozone_Lifetime"/>
-						<item uid="CLD_Policy_4.3"/>
-						<item uid="CLD_Policy_4.10"/>
-						<entity name="Radiative_Forcing"/>
-						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.7"/>
+						<entity name="Ozone_Lifetime"/>
+						<entity name="Sea_Level_Rise"/>
+						<item uid="CLD_Policy_4.3"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.10"/>
+						<item uid="CLD_Policy_4.2"/>
+						<entity name="Surface_Temperature"/>
+						<item uid="CLD_Policy_4.4"/>
 						<item uid="CLD_Policy_4.11"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -10955,49 +10963,49 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<entity name="Atmospheric_CO₂"/>
-						<item uid="CLD_Policy_4.9"/>
-						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.33"/>
-						<entity name="Vegetation_Growth"/>
-						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.12"/>
-						<item uid="CLD_Policy_4.32"/>
-						<item uid="CLD_Policy_4.8"/>
-						<item uid="CLD_Policy_4.11"/>
 						<item uid="CLD_Policy_4.24"/>
-						<item uid="CLD_Policy_4.16"/>
-						<entity name="Methane_Lifetime"/>
-						<item uid="CLD_Policy_4.22"/>
-						<item uid="CLD_Policy_4.14"/>
-						<entity name="Ozone_Lifetime"/>
-						<item uid="CLD_Policy_4.10"/>
-						<item uid="CLD_Policy_4.28"/>
+						<item uid="CLD_Policy_4.8"/>
+						<entity name="Vegetation_Growth"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.33"/>
 						<item uid="CLD_Policy_4.23"/>
-						<item uid="CLD_Policy_4.25"/>
 						<item uid="CLD_Policy_4.20"/>
+						<item uid="CLD_Policy_4.16"/>
 						<item uid="CLD_Policy_4.2"/>
-						<entity name="Radiative_Forcing"/>
-						<item uid="CLD_Policy_4.21"/>
-						<item uid="CLD_Policy_4.15"/>
-						<entity name="Ocean_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.12"/>
+						<entity name="Surface_Temperature"/>
+						<item uid="CLD_Policy_4.32"/>
+						<item uid="CLD_Policy_4.11"/>
+						<item uid="CLD_Policy_4.9"/>
 						<item uid="CLD_Policy_4.17"/>
+						<item uid="CLD_Policy_4.22"/>
+						<item uid="CLD_Policy_4.28"/>
+						<entity name="Ozone_Lifetime"/>
+						<entity name="Ocean_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.25"/>
+						<item uid="CLD_Policy_4.14"/>
+						<item uid="CLD_Policy_4.10"/>
+						<entity name="Radiative_Forcing"/>
+						<entity name="Land_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.21"/>
+						<entity name="Methane_Lifetime"/>
+						<item uid="CLD_Policy_4.15"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_4.2"/>
 						<item uid="CLD_Policy_4.20"/>
-						<item uid="CLD_Policy_4.3"/>
 						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.3"/>
 						<entity name="Sea_Level_Rise"/>
 						<item uid="CLD_Policy_4.4"/>
-						<item uid="CLD_Policy_4.12"/>
-						<entity name="Climate_Impacts"/>
 						<entity name="Vegetation_Growth"/>
 						<item uid="CLD_Policy_4.21"/>
-						<entity name="Surface_Temperature"/>
-						<entity name="Radiative_Forcing"/>
 						<entity name="Land_Carbon_Uptake"/>
+						<entity name="Radiative_Forcing"/>
 						<item uid="CLD_Policy_4.7"/>
+						<item uid="CLD_Policy_4.2"/>
+						<item uid="CLD_Policy_4.12"/>
+						<entity name="Surface_Temperature"/>
+						<entity name="Climate_Impacts"/>
 						<item uid="CLD_Policy_4.14"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -11008,52 +11016,52 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_4.6"/>
-						<entity name="Atmospheric_CO₂"/>
-						<item uid="CLD_Policy_4.9"/>
-						<item uid="CLD_Policy_4.26"/>
-						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.3"/>
-						<entity name="Ozone_Lifetime"/>
-						<item uid="CLD_Policy_4.12"/>
 						<item uid="CLD_Policy_4.10"/>
-						<item uid="CLD_Policy_4.28"/>
-						<item uid="CLD_Policy_4.33"/>
-						<entity name="Vegetation_Growth"/>
-						<entity name="Surface_Temperature"/>
+						<item uid="CLD_Policy_4.6"/>
 						<item uid="CLD_Policy_4.32"/>
 						<item uid="CLD_Policy_4.8"/>
-						<entity name="Radiative_Forcing"/>
-						<item uid="CLD_Policy_4.21"/>
-						<item uid="CLD_Policy_4.17"/>
-						<item uid="CLD_Policy_4.23"/>
-						<entity name="Ocean_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.15"/>
-						<item uid="CLD_Policy_4.11"/>
 						<item uid="CLD_Policy_4.24"/>
-						<item uid="CLD_Policy_4.16"/>
-						<entity name="Climate_Impacts"/>
-						<item uid="CLD_Policy_4.22"/>
-						<item uid="CLD_Policy_4.14"/>
-						<entity name="Methane_Lifetime"/>
-						<item uid="CLD_Policy_4.5"/>
-						<item uid="CLD_Policy_4.25"/>
-						<item uid="CLD_Policy_4.20"/>
+						<entity name="Vegetation_Growth"/>
+						<item uid="CLD_Policy_4.3"/>
+						<entity name="Ocean_Carbon_Uptake"/>
 						<entity name="Emissions"/>
+						<entity name="Land_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.21"/>
+						<entity name="Ozone_Lifetime"/>
+						<item uid="CLD_Policy_4.23"/>
+						<item uid="CLD_Policy_4.33"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.20"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.11"/>
+						<item uid="CLD_Policy_4.17"/>
+						<item uid="CLD_Policy_4.9"/>
+						<entity name="Methane_Lifetime"/>
+						<item uid="CLD_Policy_4.15"/>
+						<item uid="CLD_Policy_4.28"/>
+						<item uid="CLD_Policy_4.22"/>
+						<item uid="CLD_Policy_4.16"/>
+						<item uid="CLD_Policy_4.5"/>
+						<item uid="CLD_Policy_4.26"/>
+						<item uid="CLD_Policy_4.25"/>
+						<entity name="Climate_Impacts"/>
+						<item uid="CLD_Policy_4.14"/>
+						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.2"/>
+						<item uid="CLD_Policy_4.12"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<entity name="Climate_Impacts"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.7"/>
 						<item uid="CLD_Policy_4.4"/>
 						<item uid="CLD_Policy_4.5"/>
 						<entity name="Emissions"/>
-						<item uid="CLD_Policy_4.2"/>
-						<entity name="Sea_Level_Rise"/>
+						<entity name="Climate_Impacts"/>
 						<item uid="CLD_Policy_4.6"/>
+						<entity name="Sea_Level_Rise"/>
 						<item uid="CLD_Policy_4.3"/>
-						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.2"/>
 						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.7"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="298.224">When surface temperature increases, climate impacts intensify, including extreme weather and disruptions to infrastructure and economic activity. These impacts can reduce production and energy use, leading to lower emissions. Reduced emissions decrease radiative forcing, slowing further temperature increase. This creates a balancing feedback loop where climate impacts influence emissions.</text_box>
@@ -11064,53 +11072,53 @@ li.checked::marker { content: &quot;\2612&quot;; }
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
 						<item uid="CLD_Policy_4.23"/>
-						<item uid="CLD_Policy_4.26"/>
-						<entity name="Atmospheric_CO₂"/>
-						<item uid="CLD_Policy_4.9"/>
-						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.32"/>
-						<item uid="CLD_Policy_4.8"/>
-						<entity name="Vegetation_Growth"/>
-						<item uid="CLD_Policy_4.33"/>
-						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.12"/>
-						<item uid="CLD_Policy_4.28"/>
-						<item uid="CLD_Policy_4.10"/>
-						<item uid="CLD_Policy_4.3"/>
-						<entity name="Ozone_Lifetime"/>
-						<item uid="CLD_Policy_4.29"/>
-						<item uid="CLD_Policy_4.24"/>
-						<item uid="CLD_Policy_4.16"/>
-						<entity name="Sea_Level_Rise"/>
-						<item uid="CLD_Policy_4.6"/>
-						<entity name="Climate_Impacts"/>
-						<item uid="CLD_Policy_4.4"/>
-						<entity name="Radiative_Forcing"/>
-						<item uid="CLD_Policy_4.21"/>
-						<entity name="Ocean_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.15"/>
-						<item uid="CLD_Policy_4.11"/>
-						<item uid="CLD_Policy_4.7"/>
-						<item uid="CLD_Policy_4.17"/>
-						<item uid="CLD_Policy_4.14"/>
-						<item uid="CLD_Policy_4.22"/>
 						<entity name="Methane_Lifetime"/>
-						<item uid="CLD_Policy_4.5"/>
-						<item uid="CLD_Policy_4.25"/>
-						<item uid="CLD_Policy_4.20"/>
+						<item uid="CLD_Policy_4.6"/>
+						<item uid="CLD_Policy_4.32"/>
+						<item uid="CLD_Policy_4.10"/>
+						<item uid="CLD_Policy_4.33"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.24"/>
+						<entity name="Ozone_Lifetime"/>
 						<entity name="Emissions"/>
+						<entity name="Land_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.21"/>
+						<item uid="CLD_Policy_4.3"/>
+						<entity name="Ocean_Carbon_Uptake"/>
+						<entity name="Sea_Level_Rise"/>
+						<item uid="CLD_Policy_4.8"/>
+						<item uid="CLD_Policy_4.7"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.15"/>
+						<item uid="CLD_Policy_4.17"/>
+						<item uid="CLD_Policy_4.9"/>
+						<item uid="CLD_Policy_4.29"/>
+						<item uid="CLD_Policy_4.4"/>
+						<entity name="Vegetation_Growth"/>
+						<item uid="CLD_Policy_4.11"/>
+						<item uid="CLD_Policy_4.28"/>
+						<item uid="CLD_Policy_4.22"/>
+						<item uid="CLD_Policy_4.5"/>
+						<item uid="CLD_Policy_4.16"/>
+						<item uid="CLD_Policy_4.26"/>
+						<item uid="CLD_Policy_4.25"/>
+						<entity name="Climate_Impacts"/>
+						<item uid="CLD_Policy_4.14"/>
+						<item uid="CLD_Policy_4.20"/>
 						<item uid="CLD_Policy_4.2"/>
+						<item uid="CLD_Policy_4.12"/>
+						<entity name="Surface_Temperature"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<entity name="Climate_Impacts"/>
-						<item uid="CLD_Policy_4.4"/>
 						<item uid="CLD_Policy_4.7"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.4"/>
 						<entity name="Emissions"/>
-						<item uid="CLD_Policy_4.2"/>
 						<item uid="CLD_Policy_4.5"/>
 						<entity name="Sea_Level_Rise"/>
+						<entity name="Climate_Impacts"/>
 						<item uid="CLD_Policy_4.6"/>
-						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.2"/>
 						<entity name="Surface_Temperature"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -11121,56 +11129,56 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_4.4"/>
-						<entity name="Climate_Impacts"/>
-						<item uid="CLD_Policy_4.28"/>
-						<item uid="CLD_Policy_4.10"/>
-						<item uid="CLD_Policy_4.12"/>
-						<item uid="CLD_Policy_4.26"/>
-						<item uid="CLD_Policy_4.8"/>
-						<item uid="CLD_Policy_4.32"/>
-						<item uid="CLD_Policy_4.9"/>
-						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.27"/>
-						<item uid="CLD_Policy_4.21"/>
-						<entity name="Radiative_Forcing"/>
-						<entity name="Ozone_Lifetime"/>
-						<item uid="CLD_Policy_4.29"/>
-						<item uid="CLD_Policy_4.3"/>
-						<item uid="CLD_Policy_4.17"/>
-						<item uid="CLD_Policy_4.23"/>
-						<item uid="CLD_Policy_4.15"/>
-						<entity name="Ocean_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.13"/>
-						<item uid="CLD_Policy_4.7"/>
-						<item uid="CLD_Policy_4.11"/>
 						<item uid="CLD_Policy_4.24"/>
-						<item uid="CLD_Policy_4.16"/>
-						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.33"/>
-						<entity name="Vegetation_Growth"/>
-						<entity name="Atmospheric_CO₂"/>
-						<entity name="Sea_Level_Rise"/>
+						<item uid="CLD_Policy_4.8"/>
+						<item uid="CLD_Policy_4.7"/>
+						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.10"/>
 						<item uid="CLD_Policy_4.6"/>
-						<entity name="Methane_Lifetime"/>
-						<item uid="CLD_Policy_4.14"/>
-						<item uid="CLD_Policy_4.22"/>
-						<item uid="CLD_Policy_4.5"/>
-						<item uid="CLD_Policy_4.25"/>
+						<item uid="CLD_Policy_4.32"/>
+						<item uid="CLD_Policy_4.4"/>
+						<entity name="Vegetation_Growth"/>
+						<entity name="Ozone_Lifetime"/>
 						<entity name="Emissions"/>
+						<entity name="Land_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.21"/>
+						<item uid="CLD_Policy_4.11"/>
+						<item uid="CLD_Policy_4.17"/>
+						<item uid="CLD_Policy_4.9"/>
+						<item uid="CLD_Policy_4.29"/>
+						<item uid="CLD_Policy_4.23"/>
+						<entity name="Methane_Lifetime"/>
+						<item uid="CLD_Policy_4.15"/>
+						<item uid="CLD_Policy_4.3"/>
+						<entity name="Sea_Level_Rise"/>
+						<entity name="Ocean_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.22"/>
+						<item uid="CLD_Policy_4.28"/>
+						<item uid="CLD_Policy_4.16"/>
+						<item uid="CLD_Policy_4.5"/>
+						<item uid="CLD_Policy_4.27"/>
+						<item uid="CLD_Policy_4.26"/>
+						<item uid="CLD_Policy_4.25"/>
+						<entity name="Climate_Impacts"/>
+						<item uid="CLD_Policy_4.14"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.13"/>
+						<item uid="CLD_Policy_4.33"/>
 						<item uid="CLD_Policy_4.20"/>
+						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.2"/>
+						<item uid="CLD_Policy_4.12"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_4.13"/>
-						<entity name="Surface_Temperature"/>
 						<entity name="Radiative_Forcing"/>
+						<entity name="Climate_Impacts"/>
 						<item uid="CLD_Policy_4.3"/>
 						<item uid="CLD_Policy_4.5"/>
+						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.12"/>
-						<entity name="Climate_Impacts"/>
 						<item uid="CLD_Policy_4.2"/>
 						<entity name="Emissions"/>
+						<item uid="CLD_Policy_4.13"/>
 						<entity name="Atmospheric_CO₂"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -11181,60 +11189,60 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:visible_list>
-						<item uid="CLD_Policy_4.12"/>
-						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.8"/>
-						<item uid="CLD_Policy_4.27"/>
-						<entity name="Land_Carbon_Uptake"/>
-						<item uid="CLD_Policy_4.26"/>
-						<item uid="CLD_Policy_4.32"/>
-						<item uid="CLD_Policy_4.9"/>
 						<item uid="CLD_Policy_4.30"/>
-						<entity name="Vegetation_Growth"/>
-						<item uid="CLD_Policy_4.33"/>
-						<item uid="CLD_Policy_4.10"/>
-						<item uid="CLD_Policy_4.28"/>
-						<entity name="Ozone_Lifetime"/>
 						<item uid="CLD_Policy_4.29"/>
-						<item uid="CLD_Policy_4.3"/>
-						<item uid="CLD_Policy_4.14"/>
-						<item uid="CLD_Policy_4.22"/>
-						<entity name="Methane_Lifetime"/>
-						<item uid="CLD_Policy_4.5"/>
 						<item uid="CLD_Policy_4.24"/>
-						<item uid="CLD_Policy_4.16"/>
+						<item uid="CLD_Policy_4.8"/>
+						<item uid="CLD_Policy_4.6"/>
+						<item uid="CLD_Policy_4.32"/>
+						<item uid="CLD_Policy_4.10"/>
 						<item uid="CLD_Policy_4.23"/>
-						<item uid="CLD_Policy_4.13"/>
-						<entity name="Ocean_Carbon_Uptake"/>
+						<entity name="Ozone_Lifetime"/>
+						<item uid="CLD_Policy_4.21"/>
+						<entity name="Emissions"/>
+						<entity name="Land_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.22"/>
+						<item uid="CLD_Policy_4.28"/>
+						<item uid="CLD_Policy_4.16"/>
+						<item uid="CLD_Policy_4.5"/>
+						<item uid="CLD_Policy_4.26"/>
+						<item uid="CLD_Policy_4.27"/>
+						<item uid="CLD_Policy_4.17"/>
+						<item uid="CLD_Policy_4.9"/>
+						<entity name="Methane_Lifetime"/>
 						<item uid="CLD_Policy_4.15"/>
 						<entity name="Radiative_Forcing"/>
-						<item uid="CLD_Policy_4.21"/>
-						<entity name="Atmospheric_CO₂"/>
-						<entity name="Sea_Level_Rise"/>
-						<item uid="CLD_Policy_4.6"/>
-						<item uid="CLD_Policy_4.4"/>
-						<entity name="Climate_Impacts"/>
-						<item uid="CLD_Policy_4.17"/>
-						<item uid="CLD_Policy_4.11"/>
 						<item uid="CLD_Policy_4.7"/>
+						<item uid="CLD_Policy_4.3"/>
+						<entity name="Ocean_Carbon_Uptake"/>
+						<entity name="Sea_Level_Rise"/>
+						<item uid="CLD_Policy_4.11"/>
+						<item uid="CLD_Policy_4.4"/>
+						<entity name="Vegetation_Growth"/>
+						<item uid="CLD_Policy_4.12"/>
+						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.2"/>
 						<item uid="CLD_Policy_4.25"/>
+						<item uid="CLD_Policy_4.14"/>
+						<entity name="Climate_Impacts"/>
+						<entity name="Atmospheric_CO₂"/>
+						<item uid="CLD_Policy_4.13"/>
+						<item uid="CLD_Policy_4.33"/>
 						<item uid="CLD_Policy_4.20"/>
-						<entity name="Emissions"/>
 					</isee:visible_list>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_4.13"/>
-						<item uid="CLD_Policy_4.12"/>
 						<entity name="Climate_Impacts"/>
+						<item uid="CLD_Policy_4.7"/>
+						<entity name="Radiative_Forcing"/>
 						<item uid="CLD_Policy_4.4"/>
-						<entity name="Sea_Level_Rise"/>
+						<item uid="CLD_Policy_4.13"/>
 						<entity name="Atmospheric_CO₂"/>
+						<entity name="Sea_Level_Rise"/>
 						<item uid="CLD_Policy_4.5"/>
 						<entity name="Emissions"/>
+						<item uid="CLD_Policy_4.12"/>
 						<item uid="CLD_Policy_4.2"/>
-						<item uid="CLD_Policy_4.7"/>
 						<entity name="Surface_Temperature"/>
-						<entity name="Radiative_Forcing"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="298.224">When atmospheric CO₂ increases, radiative forcing rises, leading to higher surface temperatures and increased sea level rise. Rising sea levels intensify climate impacts, which can reduce emissions through disruptions to economic systems. Lower emissions slow the accumulation of atmospheric CO₂. This creates a balancing feedback loop connecting carbon dynamics, sea level rise, and emission responses.</text_box>
@@ -11244,16 +11252,16 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_4.13"/>
-						<item uid="CLD_Policy_4.2"/>
-						<item uid="CLD_Policy_4.18"/>
-						<entity name="Land_Carbon_Uptake"/>
+						<item uid="CLD_Policy_4.19"/>
 						<item uid="CLD_Policy_4.14"/>
+						<entity name="Land_Carbon_Uptake"/>
+						<entity name="Vegetation_Damage"/>
 						<entity name="Radiative_Forcing"/>
+						<item uid="CLD_Policy_4.2"/>
 						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.12"/>
-						<entity name="Vegetation_Damage"/>
-						<item uid="CLD_Policy_4.19"/>
+						<item uid="CLD_Policy_4.13"/>
+						<item uid="CLD_Policy_4.18"/>
 						<entity name="Atmospheric_CO₂"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -11264,10 +11272,10 @@ li.checked::marker { content: &quot;\2612&quot;; }
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:highlight_list>
-						<item uid="CLD_Policy_4.12"/>
 						<item uid="CLD_Policy_4.13"/>
 						<entity name="Atmospheric_CO₂"/>
 						<entity name="Emissions"/>
+						<item uid="CLD_Policy_4.12"/>
 						<item uid="CLD_Policy_4.2"/>
 						<entity name="Surface_Temperature"/>
 						<entity name="Radiative_Forcing"/>
@@ -11282,9 +11290,9 @@ When emissions decrease, the rate at which CO₂ accumulates slows. This reduces
 				<isee:model_view z_index="16" x="485" y="80" width="570" height="470" isee:locked="true" zoom="0.5" center_x="576" center_y="480" locked_view="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_4"/>
 					<isee:highlight_list>
+						<entity name="Atmospheric_CO₂"/>
 						<item uid="CLD_Policy_4.2"/>
 						<item uid="CLD_Policy_4.12"/>
-						<entity name="Atmospheric_CO₂"/>
 						<entity name="Surface_Temperature"/>
 						<entity name="Radiative_Forcing"/>
 					</isee:highlight_list>
@@ -11331,8 +11339,8 @@ When atmospheric CO₂ decreases, less CO₂ is available to dissolve into the o
 						<entity name="Methane_Lifetime"/>
 						<item uid="CLD_Policy_4.9"/>
 						<item uid="CLD_Policy_4.8"/>
-						<entity name="Radiative_Forcing"/>
 						<entity name="Surface_Temperature"/>
+						<entity name="Radiative_Forcing"/>
 						<item uid="CLD_Policy_4.10"/>
 						<entity name="Ozone_Lifetime"/>
 						<item uid="CLD_Policy_4.11"/>
@@ -11349,8 +11357,8 @@ When temperature decreases, these chemical reactions slow down. Methane and ozon
 					<isee:highlight_list>
 						<item uid="CLD_Policy_4.20"/>
 						<entity name="Surface_Temperature"/>
-						<item uid="CLD_Policy_4.21"/>
 						<entity name="Vegetation_Growth"/>
+						<item uid="CLD_Policy_4.21"/>
 						<entity name="Land_Carbon_Uptake"/>
 					</isee:highlight_list>
 				</isee:model_view>
@@ -11365,8 +11373,8 @@ When temperature decreases or becomes less favorable, vegetation growth slows. T
 					<isee:highlight_list>
 						<entity name="Atmospheric_CO₂"/>
 						<item uid="CLD_Policy_4.18"/>
-						<entity name="Land_Carbon_Uptake"/>
 						<item uid="CLD_Policy_4.19"/>
+						<entity name="Land_Carbon_Uptake"/>
 						<entity name="Vegetation_Damage"/>
 						<item uid="CLD_Policy_4.14"/>
 						<entity name="Surface_Temperature"/>
@@ -11384,8 +11392,8 @@ As a result, atmospheric CO₂ accumulates more rapidly. This strengthens radiat
 						<entity name="Sea_Level_Rise"/>
 						<item uid="CLD_Policy_4.4"/>
 						<entity name="Climate_Impacts"/>
-						<entity name="Surface_Temperature"/>
 						<item uid="CLD_Policy_4.7"/>
+						<entity name="Surface_Temperature"/>
 					</isee:highlight_list>
 				</isee:model_view>
 				<text_box z_index="16" font_size="16pt" padding="20" appearance="transparent" x="150" y="120" width="325" height="400.042">When surface temperature increases, it drives both thermal expansion of seawater and melting of glaciers and ice sheets. These processes contribute to rising sea levels over time. Higher sea levels increase the risk of flooding, coastal erosion, and damage to infrastructure and settlements.
