@@ -1355,9 +1355,9 @@ This parameter determines the share of climate-caused risky defaults that the go
 				<units>c$/(tCO2e/year)</units>
 			</aux>
 			<aux name="use ILE mode" ai_state="F">
-				<eqn>0</eqn>
+				<eqn>1</eqn>
 				<format precision="1"/>
-				<scale min="0" max="0"/>
+				<scale min="0" max="1"/>
 				<range min="0" max="1"/>
 				<units>Dimensionless</units>
 			</aux>
