@@ -585,9 +585,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<units>dmnl</units>
 			</isee:placeholder>
 			<aux name="wage tax policy" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>.218</eqn>
+				<eqn>wage_tax_policy_input/100</eqn>
 				<format precision="0.01"/>
 				<range min="0.05" max="0.5"/>
 				<units>dmnl</units>
@@ -601,9 +599,7 @@ ELSE GF_non_agricultural_water_use_policy</eqn>
 				<units>dmnl</units>
 			</aux>
 			<aux name="profit tax policy" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>0.327</eqn>
+				<eqn>profit_tax_policy_input/100</eqn>
 				<format precision="0.01"/>
 				<range min="0" max="1"/>
 				<units>dmnl</units>
@@ -648,10 +644,8 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				<units>dmnl</units>
 			</aux>
 			<aux name="wealth tax policy" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>0</eqn>
-				<format precision="0.01"/>
+				<eqn>wealth_tax_policy_input/100</eqn>
+				<format precision="0.001"/>
 				<range min="0" max="0.02"/>
 				<units>1/year</units>
 			</aux>
@@ -664,9 +658,7 @@ This policy lever simulates stricter/looser building standards for concrete stru
 				<units>year</units>
 			</aux>
 			<aux name="minimum percentage of\ntaxes spent by government" access="output" isee:autocreated="true">
-				<doc>${Policy}
-</doc>
-				<eqn>0.9</eqn>
+				<eqn>minimum_percentage_of_taxes_spent_by_government_policy/100</eqn>
 				<format precision="0.01"/>
 				<range min="0.5" max="1"/>
 				<units>dmnl</units>
@@ -2383,6 +2375,9 @@ non_agricultural_water_use_start_year_first_level, non_agricultural_water_use_ti
 				<eqn>Government_Regulations.debt_to_gdp_level_start_year + Government_Regulations.wage_tax_policy_start_year + Government_Regulations.wealth_tax_policy_start_year + Government_Regulations.profit_tax_policy_start_year</eqn>
 				<units>years</units>
 			</isee:placeholder>
+			<isee:placeholder name="three parm -\nRate">
+				<eqn>Government_Regulations.government_debt_to_GDP_ratio_target + Government_Regulations.wage_tax_policy_input + Government_Regulations.profit_tax_policy_input + Government_Regulations.wealth_tax_policy_input</eqn>
+			</isee:placeholder>
 			<isee:placeholder name="First Level Placeholder">
 				<eqn>Government_Regulations.tax_rate_on_newly_installed_coal_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_coal_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_oil_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_extraction_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_gas_energy_production_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_hydropower_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_bio_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_nuclear_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_solar_energy_capacity_first_level + Government_Regulations.tax_rate_on_newly_installed_wind_energy_capacity_first_level + Government_Regulations.tax_on_CO2e_emissions_first_level + Government_Regulations.forestation_first_level + Government_Regulations.share_of_ccs_capture_costs_covered_by_the_government_first_level + Government_Regulations.share_of_ccs_storage_costs_covered_by_the_government_first_level + Government_Regulations.insurance_coverage_first_level</eqn>
 			</isee:placeholder>
@@ -2591,6 +2586,38 @@ insurance_coverage_start_year + insurance_coverage_time_to_implement)
 				<range min="0" max="100"/>
 				<units>dmnl</units>
 			</aux>
+			<aux name="minimum percentage of\ntaxes spent by government policy">
+				<doc>${Policy}
+</doc>
+				<eqn>0.9*100</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="50" max="100"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="wealth tax policy input">
+				<doc>${Policy}
+</doc>
+				<eqn>0</eqn>
+				<format precision="0.1" display_as="percent"/>
+				<range min="0" max="5"/>
+				<units>1/year</units>
+			</aux>
+			<aux name="profit tax policy input">
+				<doc>${Policy}
+</doc>
+				<eqn>32.7</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="0" max="60"/>
+				<units>dmnl</units>
+			</aux>
+			<aux name="wage tax policy input">
+				<doc>${Policy}
+</doc>
+				<eqn>21.8</eqn>
+				<format precision="1" display_as="percent"/>
+				<range min="0" max="60"/>
+				<units>dmnl</units>
+			</aux>
 		</variables>
 		<views>
 			<style>
@@ -2693,6 +2720,11 @@ N2O 1:273</text_box>
 				<aux x="1341.83" y="1758.36" name="wealth tax policy"/>
 				<aux label_side="top" x="816.917" y="2121.86" name="government debt to\nGDP ratio target"/>
 				<aux x="1547" y="1703.5" name="minimum percentage of\ntaxes spent by government"/>
+				<aux x="1617" y="1758.36" name="minimum percentage of\ntaxes spent by government policy"/>
+				<connector uid="280" angle="142">
+					<from>minimum_percentage_of_taxes_spent_by_government_policy</from>
+					<to>minimum_percentage_of_taxes_spent_by_government</to>
+				</connector>
 				<isee:placeholder x="495.5" y="246.542" name="concrete policy"/>
 				<aux x="1011.33" y="263.466" name="No SLR adaptation strategy"/>
 				<aux x="1011.33" y="325.966" name="Protection as SLR\nadaptation strategy"/>
@@ -3641,6 +3673,22 @@ N2O 1:273</text_box>
 				</connector>
 				<aux background="lime" x="1341.83" y="1703.5" name="switch wealth tax policy"/>
 				<aux background="#AAFF00" x="945.25" y="2007.64" name="switch government\ndebt to GDP ratio"/>
+				<aux x="1012.61" y="1730.93" name="wage tax policy input"/>
+				<connector uid="277" angle="220">
+					<from>wage_tax_policy_input</from>
+					<to>wage_tax_policy</to>
+				</connector>
+				<aux x="1220.54" y="1730.93" name="profit tax policy input"/>
+				<connector uid="278" angle="220">
+					<from>profit_tax_policy_input</from>
+					<to>profit_tax_policy</to>
+				</connector>
+				<aux x="1411.83" y="1730.93" name="wealth tax policy input"/>
+				<connector uid="279" angle="220">
+					<from>wealth_tax_policy_input</from>
+					<to>wealth_tax_policy</to>
+				</connector>
+				<isee:placeholder x="790.417" y="1956.42" name="three parm -\nRate"/>
 				<isee:placeholder x="790.417" y="1723.86" name="three parm -\nImplementation time"/>
 				<isee:placeholder x="790.417" y="1840.14" name="three parm -\nStart Year"/>
 				<isee:placeholder label_side="bottom" x="2785.92" y="2566.67" name="First Level Placeholder"/>

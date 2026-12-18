@@ -6184,7 +6184,7 @@ Phased out gradually by 2100 to prevent induced demand and over-investment.</tex
 				<button z_index="75" background="#C5DDE9" font_weight="bold" font_color="#082A5C" font_size="10pt" border_color="#F5FFE0" transparent="false" corner_radius="10" isee:flat="false" isee:highlight_on_hover="true" isee:highlight_color="#90A4AE" label="Lower Income Tax" isee:tooltip="" x="10" y="329" width="150" height="50" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity='Interface."3rd_Policy_Idea_Set_Income_Tax_Button_Appear"'>
 					<actions>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="1" isee:entity="Government_Regulations.switch_wage_tax_policy">control_entity</action>
-						<action>control_entity</action>
+						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="11" isee:entity="Government_Regulations.wage_tax_policy_input">control_entity</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="25" isee:entity="Government_Regulations.time_to_implement_wage_tax_policy">control_entity</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="2030" isee:entity="Government_Regulations.wage_tax_policy_start_year">control_entity</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="1" isee:entity="Interface.Set_Income_Tax_Tick">control_entity</action>
@@ -6195,7 +6195,7 @@ Phased out gradually by 2100 to prevent induced demand and over-investment.</tex
 				<button z_index="76" background="#C5DDE9" font_weight="bold" font_color="#082A5C" font_size="10pt" border_color="#F5FFE0" transparent="false" corner_radius="10" isee:flat="false" isee:highlight_on_hover="true" isee:highlight_color="#90A4AE" label="Set Profit Tax" isee:tooltip="" x="10" y="386" width="150" height="50" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity='Interface."3rd_Policy_Idea_Set_Income_Tax_Button_Appear"'>
 					<actions>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="1" isee:entity="Government_Regulations.switch_profit_tax_policy">control_entity</action>
-						<action>control_entity</action>
+						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="42" isee:entity="Government_Regulations.profit_tax_policy_input">control_entity</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="25" isee:entity="Government_Regulations.time_to_implement_profit_tax_policy">control_entity</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="2030" isee:entity="Government_Regulations.profit_tax_policy_start_year">control_entity</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="1" isee:entity="Interface.Set_Profit_Tax_Tick">control_entity</action>
@@ -8723,7 +8723,7 @@ Current debates focus on balancing water allocation between urban growth and eco
 			<view isee:template_view="template:27" isee:name="Dashboard Input - Economy" background="#082A5C" page_width="1066" page_height="600" zoom="180" type="interface">
 				<style/>
 				<slider z_index="133" color="#0075FF" font_size="11pt" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="200" x="60" y="189" width="260" height="40" title="Minimum percentage of taxes&lt;br/&gt;spent by government" isee:navigate_to="false" show_name="true">
-					<entity name="Government_Regulations.minimum_percentage_of_taxes_spent_by_government"/>
+					<entity name="Government_Regulations.minimum_percentage_of_taxes_spent_by_government_policy"/>
 					<reset_to after="never">0</reset_to>
 				</slider>
 				<slider z_index="101" color="#0075FF" font_size="11pt" num_ticks="2" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="200" x="404" y="195" width="260" height="40" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_government_debt_to_GDP_ratio" title="Government Debt to GDP Ratio Target" isee:navigate_to="false" show_name="true">
@@ -8742,12 +8742,12 @@ Current debates focus on balancing water allocation between urban growth and eco
 					<reset_to after="never">0</reset_to>
 				</switch>
 				<slider z_index="104" color="#0075FF" font_size="11pt" num_ticks="2" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="200" x="404" y="398" width="260" height="40" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_profit_tax_policy" title="Profit Tax Rate" isee:navigate_to="false" show_name="true">
-					<entity name="Government_Regulations.profit_tax_policy"/>
+					<entity name="Government_Regulations.profit_tax_policy_input"/>
 					<reset_to after="never">0</reset_to>
 				</slider>
 				<text_box z_index="69" background="#ECECEC" font_weight="bold" text_align="center" vertical_text_align="center" font_color="white" appearance="transparent" x="450" y="309.83" width="164" height="30" isee:locked="true">Profit Tax</text_box>
 				<slider z_index="107" color="#0075FF" font_size="11pt" num_ticks="2" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="200" x="746" y="195" width="260" height="40" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_wage_tax_policy" title="Wage Tax Rate" isee:navigate_to="false" show_name="true">
-					<entity name="Government_Regulations.wage_tax_policy"/>
+					<entity name="Government_Regulations.wage_tax_policy_input"/>
 					<reset_to after="never">0</reset_to>
 				</slider>
 				<text_box z_index="91" background="#ECECEC" font_weight="bold" text_align="center" vertical_text_align="center" font_color="white" appearance="transparent" x="783" y="103.83" width="175.091" height="30" isee:locked="true">Wage Tax</text_box>
@@ -8756,7 +8756,7 @@ Current debates focus on balancing water allocation between urban growth and eco
 					<reset_to after="never">0</reset_to>
 				</switch>
 				<slider z_index="105" color="#0075FF" font_size="11pt" num_ticks="2" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="200" x="746" y="398" width="260" height="40" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_wealth_tax_policy" title="Wealth Tax Rate" isee:navigate_to="false" show_name="true">
-					<entity name="Government_Regulations.wealth_tax_policy"/>
+					<entity name="Government_Regulations.wealth_tax_policy_input"/>
 					<reset_to after="never">0</reset_to>
 				</slider>
 				<text_box z_index="70" background="#ECECEC" font_weight="bold" text_align="center" vertical_text_align="center" font_color="white" appearance="transparent" x="789.182" y="309.83" width="171.636" height="30" isee:locked="true">Wealth Tax</text_box>
@@ -8770,7 +8770,7 @@ Current debates focus on balancing water allocation between urban growth and eco
 				</switch>
 				<button z_index="86" transparent="true" isee:native_tooltip="false" icon_side="top" label="" isee:tooltip="More Options" x="669" y="108.33" width="20" height="20" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_government_debt_to_GDP_ratio">
 					<actions>
-						<action>set_placeholder</action>
+						<action isee:placeholder='Government_Regulations."three_parm_-_Rate"' isee:placeholder_value="Government_Regulations.government_debt_to_GDP_ratio_target">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Implementation_time"' isee:placeholder_value="Government_Regulations.time_for_government_to_change_the_debt_to_GDP_ratio_target">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Start_Year"' isee:placeholder_value="Government_Regulations.debt_to_gdp_level_start_year">set_placeholder</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="14" isee:entity="Interface.Dialogue_Title">control_entity</action>
@@ -8785,7 +8785,7 @@ Current debates focus on balancing water allocation between urban growth and eco
 				</button>
 				<button z_index="75" transparent="true" isee:native_tooltip="false" icon_side="top" label="" isee:tooltip="More Options" x="1011" y="106" width="25" height="25" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_wage_tax_policy">
 					<actions>
-						<action>set_placeholder</action>
+						<action isee:placeholder='Government_Regulations."three_parm_-_Rate"' isee:placeholder_value="Government_Regulations.wage_tax_policy_input">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Implementation_time"' isee:placeholder_value="Government_Regulations.time_to_implement_wage_tax_policy">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Start_Year"' isee:placeholder_value="Government_Regulations.wage_tax_policy_start_year">set_placeholder</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="15" isee:entity="Interface.Dialogue_Title">control_entity</action>
@@ -8794,7 +8794,7 @@ Current debates focus on balancing water allocation between urban growth and eco
 				</button>
 				<button z_index="90" transparent="true" isee:native_tooltip="false" icon_side="top" label="" isee:tooltip="More Options" x="669.787" y="312" width="20" height="20" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_profit_tax_policy">
 					<actions>
-						<action>set_placeholder</action>
+						<action isee:placeholder='Government_Regulations."three_parm_-_Rate"' isee:placeholder_value="Government_Regulations.profit_tax_policy_input">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Implementation_time"' isee:placeholder_value="Government_Regulations.time_to_implement_profit_tax_policy">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Start_Year"' isee:placeholder_value="Government_Regulations.profit_tax_policy_start_year">set_placeholder</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="16" isee:entity="Interface.Dialogue_Title">control_entity</action>
@@ -8803,7 +8803,7 @@ Current debates focus on balancing water allocation between urban growth and eco
 				</button>
 				<button z_index="90" transparent="true" isee:native_tooltip="false" icon_side="top" label="" isee:tooltip="More Options" x="1013.12" y="313.512" width="20" height="20" isee:locked="true" isee:conditional_immediately_update_on_user_input="true" isee:conditional_use_active_value="true" isee:conditional_entity="Government_Regulations.switch_wealth_tax_policy">
 					<actions>
-						<action>set_placeholder</action>
+						<action isee:placeholder='Government_Regulations."three_parm_-_Rate"' isee:placeholder_value="Government_Regulations.wealth_tax_policy_input">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Implementation_time"' isee:placeholder_value="Government_Regulations.time_to_implement_wealth_tax_policy">set_placeholder</action>
 						<action isee:placeholder='Government_Regulations."three_parm_-_Start_Year"' isee:placeholder_value="Government_Regulations.wealth_tax_policy_start_year">set_placeholder</action>
 						<action isee:reset_after="never" isee:reset_value="0" isee:controller_value="17" isee:entity="Interface.Dialogue_Title">control_entity</action>
@@ -9206,6 +9206,7 @@ Current debates focus on who should carry the risk that private insurers will no
 				</slider>
 				<text_box z_index="37" background="#ECECEC" font_weight="bold" text_align="center" vertical_text_align="center" font_color="white" font_size="18pt" border_width="0.5" isee:immediately_update_on_user_input="true" isee:use_active_value="true" appearance="transparent" x="40" y="66.0952" width="986" height="60">Setting For ${Interface.Dialogue_Title}</text_box>
 				<slider z_index="98" color="#0075FF" num_ticks="2" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="250" x="389" y="150" width="300" height="112" title="Level" isee:navigate_to="false" show_name="true">
+					<entity name='Government_Regulations."three_parm_-_Rate"'/>
 					<reset_to after="never">0</reset_to>
 				</slider>
 				<slider z_index="98" color="#0075FF" num_ticks="2" label_side="top" isee:show_hover_tip="when_deciding" input_expands="false" input_width="250" x="389" y="250" width="300" height="112" increment="5" title="Time to implement" isee:navigate_to="false" show_name="true">
