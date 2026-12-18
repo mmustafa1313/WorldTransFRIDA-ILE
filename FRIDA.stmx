@@ -9954,7 +9954,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
 			</view>
 			<view isee:template_view="template:5" isee:name="CLD 1 - Policy Effect 7" background="#082A5C" page_width="1066" page_height="600" zoom="110" type="interface">
 				<style/>
-				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="true" include_documentation="true">
+				<isee:model_view z_index="32" x="485" y="80" width="570" height="470" zoom="0.5" center_x="576" center_y="480" locked_view="true" use_visible_list="true" show_animations="true" show_ltm_table="false" include_documentation="true">
 					<model name="CLD_Policy_1"/>
 					<isee:visible_list>
 						<item uid="CLD_Policy_1.10"/>
