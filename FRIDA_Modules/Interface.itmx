@@ -484,13 +484,13 @@
 			</aux>
 			<aux name="Set STA\nTarget Year" ai_state="B">
 				<eqn>NAN</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2026" max="2150"/>
 				<units>Year</units>
 			</aux>
 			<aux name="Set GDPpp\nTarget Year" ai_state="B">
 				<eqn>NAN</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2026" max="2150"/>
 				<units>Year</units>
 			</aux>
@@ -748,7 +748,7 @@
 			</aux>
 			<aux name="Set Inequality\nTarget Year" ai_state="B">
 				<eqn>NAN</eqn>
-				<format precision="1"/>
+				<format precision="1" scale_by="1"/>
 				<range min="2026" max="2150"/>
 				<units>Year</units>
 			</aux>
